@@ -2,3 +2,4 @@
 *.log
 __pycache__/
 final_project/**/*.csv
+!hw8_library/приклад_api.log
