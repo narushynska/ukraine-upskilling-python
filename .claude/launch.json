@@ -1,0 +1,24 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tasks-api-db",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "fastapi", "dev", "api_demo/main_db.py", "--port", "8000"],
+      "port": 8000,
+      "url": "http://localhost:8000"
+    },
+    {
+      "name": "final-wine-api",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd final_project\\example_wine && python -m fastapi dev api.py --port 8000"],
+      "port": 8000
+    },
+    {
+      "name": "final-wine-streamlit",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd final_project\\example_wine && python -m streamlit run app.py --server.port 8501 --server.headless true"],
+      "port": 8501
+    }
+  ]
+}

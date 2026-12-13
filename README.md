@@ -7,6 +7,20 @@
 | Файл | Що це |
 |---|---|
 | `dates_in_pandas.py` | Дати в Pandas: тип `datetime64`, `to_datetime`, формати `%d.%m.%Y`, `.dt`, `NaT`, групування за місяцями. Файл поділено на клітинки (`# %%`), їх можна запускати по одній у VS Code |
+| `lecture_debugging.md` | Лекція «Дебагінг» зі скріншотами з VS Code: traceback, breakpoint, панель Variables, кнопки дебагера |
+| `lecture_database.md` | Лекція «База даних із Python» зі скріншотами: INSERT/SELECT/UPDATE/DELETE у VS Code Interactive Window |
+| `debugging_basics.py` | Дебагінг: як читати traceback, типові помилки, `print(f"{x=}")`, дебагер VS Code і `breakpoint()`, `try/except`, практика «знайди 3 баги» |
+| `database_sqlite.py` | База даних SQLite з Python: створити таблицю, `INSERT`, `SELECT`, `UPDATE`, `DELETE`, `commit`/`rollback`, pandas `read_sql`, чому не можна f-string у SQL. Під час запуску створює `shop.db` |
+
+## Фінальний проєкт (останній тиждень курсу)
+
+Папка `final_project/`: дата-застосунок на датасеті з Kaggle (pandas → SQLite → аналітика → Streamlit та/або FastAPI, логи, обробка помилок, README).
+
+| Файл | Що це |
+|---|---|
+| `final_project/УМОВА — фінальний проєкт.md` | що обов'язково, формати на вибір, датасети з посиланнями, оцінювання, захист, що здати |
+| `final_project/ІНСТРУКЦІЯ — як зробити проєкт крок за кроком.md` | від вибору датасету до здачі, з фрагментами коду і таблицею типових помилок |
+| `final_project/example_wine/` | готовий приклад на Red Wine Quality: `prepare.py` (чистка → база), `api.py` (FastAPI), `app.py` (Streamlit, який кличе API) |
 
 ## Як скачати
 
