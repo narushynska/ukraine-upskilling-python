@@ -1,0 +1,11 @@
+body { font-family: "Segoe UI", sans-serif; max-width: 520px; margin: 40px auto; color: #1c2333; background: #f8f7f3; }
+h1 { font-size: 28px; }
+form { display: flex; gap: 8px; }
+input[type="text"], #title, input[name="title"] { flex: 1; padding: 8px 10px; font-size: 16px; border: 1px solid #c9c6bd; border-radius: 6px; }
+button { padding: 8px 14px; font-size: 15px; border: 0; border-radius: 6px; background: #2f5fd0; color: #fff; cursor: pointer; }
+ul { list-style: none; padding: 0; }
+li { display: flex; align-items: center; gap: 10px; background: #fff; padding: 10px 12px; margin: 8px 0; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+li span { flex: 1; }
+li.done span { text-decoration: line-through; color: #9aa0aa; }
+button.del { background: transparent; color: #c92a2a; padding: 2px 8px; }
+.error { color: #c92a2a; min-height: 1em; }

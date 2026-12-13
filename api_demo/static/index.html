@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>Мої завдання</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>Мої завдання</h1>
+
+  <form id="add-form">
+    <input id="title" placeholder="Нове завдання" required>
+    <button>Додати</button>
+  </form>
+  <p id="error" class="error"></p>
+
+  <ul id="list"></ul>
+
+  <script>
+    const API = "/api/tasks";   // з іншого адреса: "http://127.0.0.1:8000/api/tasks"
+
+    // GET: отримати список і намалювати його
+    async function loadTasks() {
+      const response = await fetch(API);
+      const tasks = await response.json();
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+      for (const task of tasks) {
+        const li = document.createElement("li");
+        li.className = task.done ? "done" : "";
+        li.innerHTML = `
+          <input type="checkbox" ${task.done ? "checked" : ""}>
+          <span></span>
+          <button class="del">✕</button>`;
+        li.querySelector("span").textContent = task.title;   // textContent: без HTML-ін'єкцій
+        li.querySelector("input").onchange = (e) => toggleTask(task.id, e.target.checked);
+        li.querySelector(".del").onclick = () => deleteTask(task.id);
+        list.appendChild(li);
+      }
+    }
+
+    // POST: створити
+    document.getElementById("add-form").onsubmit = async (event) => {
+      event.preventDefault();                       // не перезавантажувати сторінку
+      const input = document.getElementById("title");
+      const response = await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: input.value }),
+      });
+      if (!response.ok) {                           // 422, 500, ...
+        const err = await response.json();
+        document.getElementById("error").textContent = "Помилка " + response.status;
+        console.log(err);
+        return;
+      }
+      document.getElementById("error").textContent = "";
+      input.value = "";
+      loadTasks();
+    };
+
+    // PATCH: позначити виконаним
+    async function toggleTask(id, done) {
+      await fetch(`${API}/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ done }),
+      });
+      loadTasks();
+    }
+
+    // DELETE: видалити
+    async function deleteTask(id) {
+      await fetch(`${API}/${id}`, { method: "DELETE" });
+      loadTasks();
+    }
+
+    loadTasks();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>API на Python: FastAPI</title>
+<style>
+@page { size: 960px 540px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", "Noto Sans", sans-serif; color: #1c2333; }
+.s { width: 960px; height: 540px; background: #f8f7f3; padding: 40px 56px 36px; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; gap: 16px; }
+.s .n { position: absolute; right: 30px; bottom: 16px; font-size: 11px; color: #9aa0aa; }
+.k { font-size: 11.5px; letter-spacing: 1.4px; text-transform: uppercase; color: #2f5fd0; font-weight: 700; margin-bottom: -10px; }
+h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.3px; }
+h2 { font-size: 17px; font-weight: 600; }
+p, li { font-size: 17px; line-height: 1.5; }
+ul, ol { padding-left: 22px; } li { margin: 3px 0; }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: .86em; background: #eceae4; padding: 1px 6px; border-radius: 4px; }
+pre { font-family: "Cascadia Mono", Consolas, monospace; font-size: 14.5px; line-height: 1.55; background: #fff; border-left: 4px solid #2f5fd0; border-radius: 8px; padding: 14px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.06); white-space: pre; }
+pre.sm { font-size: 13px; line-height: 1.5; padding: 12px 18px; }
+pre.xs { font-size: 12px; line-height: 1.45; padding: 10px 16px; }
+pre.term { background: #14213d; color: #dfe6f3; border-left-color: #f5b800; }
+pre.html { border-left-color: #e8590c; }
+.y { color: #f5b800; } .g { color: #8fa1bf; } .r { color: #ff8787; } .gr { color: #8ce99a; }
+.kw { color: #1a7f37; font-weight: 700; } .st { color: #a3360d; } .cm { color: #5b8fa8; font-style: italic; } .dc { color: #8250df; }
+.note { background: #fff4d6; border-left: 4px solid #f5b800; border-radius: 6px; padding: 10px 16px; font-size: 15.5px; line-height: 1.45; }
+.note.red { background: #fde8e8; border-left-color: #d14343; }
+.note.blue { background: #e7eefc; border-left-color: #2f5fd0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+th { text-align: left; font-size: 11.5px; letter-spacing: .8px; text-transform: uppercase; color: #6b7280; padding: 8px 14px; background: #f1efe9; }
+td { padding: 7px 14px; border-top: 1px solid #eeece6; vertical-align: top; }
+.m { display: inline-block; min-width: 66px; text-align: center; color: #fff; font-weight: 700; font-size: 12.5px; border-radius: 4px; padding: 2px 8px; }
+.GET{background:#61affe}.POST{background:#49cc90}.PUT{background:#fca130}.PATCH{background:#50e3c2}.DELETE{background:#f93e3e}
+.row { display: flex; gap: 14px; align-items: center; }
+.box { border: 1.5px solid #2f5fd0; border-radius: 8px; padding: 9px 14px; background: #fff; font-size: 15px; text-align: center; line-height: 1.35; }
+.box small { color: #6b7280; font-size: 12px; }
+.box.y2 { border-color: #f5b800; } .box.gr2 { border-color: #1a7f37; } .box.or { border-color: #e8590c; }
+.arrow { color: #2f5fd0; font-size: 16px; white-space: nowrap; }
+.cols { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; align-items: start; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.card { background: #fff; border-radius: 8px; padding: 13px 17px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.card h2 { margin-bottom: 5px; } .card p, .card li { font-size: 14.5px; line-height: 1.45; }
+img.shot { border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.12); display: block; max-width: 100%; }
+.title { background: #14213d; color: #fff; justify-content: center; }
+.title .bar { width: 76px; height: 5px; background: #f5b800; border-radius: 3px; }
+.title h1 { font-size: 46px; line-height: 1.15; }
+.title p { color: #a9b4c8; font-size: 19px; }
+.sec { background: #14213d; color: #fff; justify-content: center; }
+.sec .num { font-size: 15px; color: #f5b800; font-weight: 700; letter-spacing: 1.5px; }
+.sec h1 { font-size: 40px; } .sec p { color: #a9b4c8; font-size: 18px; }
+.sec .n { color: #56627a; }
+.code-grid { display:grid; grid-template-columns: 110px 1fr; gap: 5px 14px; align-items:center; font-size: 15px; }
+.big { font-family: "Cascadia Mono", Consolas, monospace; font-weight: 700; font-size: 17px; }
+.ok{color:#1a7f37}.warn{color:#b26a00}.err{color:#c92a2a}
+.agenda { counter-reset: a; list-style: none; padding: 0; display: grid; gap: 8px; }
+.agenda li { counter-increment: a; font-size: 18px; background: #fff; border-radius: 8px; padding: 8px 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.agenda li::before { content: counter(a); display: inline-block; width: 28px; color: #f5b800; font-weight: 800; }
+.hw li { font-size: 14px; } .hw code { white-space: nowrap; } .hw .m { min-width: 54px; font-size: 11px; padding: 1px 6px; }
+.agenda li span { color: #6b7280; font-size: 15px; }
+</style></head><body>
+
+<!-- ============================== ВСТУП ============================== -->
+<section class="s title">
+  <div class="bar"></div>
+  <h1>API на Python<br>з FastAPI</h1>
+  <p>HTTP-методи, Swagger UI, логування, HTML + API</p>
+</section>
+
+<section class="s">
+  <h1>План</h1>
+  <ol class="agenda">
+    <li>HTTP і REST <span>— запит, відповідь, методи, коди</span></li>
+    <li>FastAPI <span>— маршрути, параметри, моделі Pydantic, помилки</span></li>
+    <li>API + база даних <span>— з'єднання, Depends, пул з'єднань, sync і async</span></li>
+    <li>/docs <span>— Swagger UI, ReDoc, Postman і компанія</span></li>
+    <li>Логування <span>— рівні, формат, файл, traceback, лог запитів</span></li>
+    <li>HTML + API <span>— сторінка з fetch і шаблони Jinja2</span></li>
+  </ol>
+  <p style="font-size:15px;color:#6b7280">Код: папка <code>api_demo/</code> — <code>main.py</code>, <code>main_db.py</code> (SQLite), <code>main_pool.py</code> (пул), <code>static/</code>, <code>templates/</code></p>
+</section>
+
+<!-- ============================== 1. HTTP ============================== -->
+<section class="s sec"><div class="num">01</div><h1>HTTP і REST</h1><p>як програми розмовляють між собою</p></section>
+
+<section class="s">
+  <div class="k">HTTP</div>
+  <h1>Що таке API</h1>
+  <div class="row" style="margin-top:4px">
+    <div class="box">Клієнт<br><small>браузер, застосунок, скрипт</small></div>
+    <div class="arrow">→ запит →</div>
+    <div class="box">Сервер (API)<br><small>наш код на FastAPI</small></div>
+    <div class="arrow">→</div>
+    <div class="box">База даних<br><small>SQLite, PostgreSQL</small></div>
+  </div>
+  <div class="row"><div class="arrow" style="margin-left:150px">← відповідь у форматі JSON ←</div></div>
+  <ul>
+    <li><b>API</b> (Application Programming Interface) — «меню» програми: які запити можна надсилати і що прийде у відповідь</li>
+    <li>Клієнт не знає, як влаштований сервер усередині: лише адреси і формат даних</li>
+    <li>Приклади: курс валют НБУ, прогноз погоди, оплата карткою, Claude / ChatGPT API</li>
+    <li><b>Ендпоінт</b> (endpoint) — одна «точка входу» API: адреса + метод, наприклад <code>GET /api/tasks</code></li>
+  </ul>
+</section>
+
+<section class="s">
+  <div class="k">HTTP</div>
+  <h1>JSON — мова обміну даними</h1>
+  <div class="cols">
+    <pre class="sm">import json
+
+task = {"id": 1, "title": "Купити каву",
+        "done": False, "tags": None}
+
+text = json.dumps(task, ensure_ascii=False)
+<span class="cm"># '{"id": 1, "title": "Купити каву",</span>
+<span class="cm">#   "done": false, "tags": null}'</span>
+
+back = json.loads(text)      <span class="cm"># знову dict</span></pre>
+    <table>
+      <tr><th>Python</th><th>JSON</th></tr>
+      <tr><td><code>dict</code></td><td><code>{ "key": ... }</code> об'єкт</td></tr>
+      <tr><td><code>list</code></td><td><code>[ ... ]</code> масив</td></tr>
+      <tr><td><code>str</code></td><td><code>"текст"</code> лише подвійні лапки</td></tr>
+      <tr><td><code>int</code>, <code>float</code></td><td><code>42</code>, <code>3.14</code></td></tr>
+      <tr><td><code>True</code> / <code>False</code></td><td><code>true</code> / <code>false</code></td></tr>
+      <tr><td><code>None</code></td><td><code>null</code></td></tr>
+    </table>
+  </div>
+  <div class="note"><b>JSON</b> (JavaScript Object Notation) — текстовий формат даних, який розуміють усі мови й браузери. <code>dumps</code> — Python → текст, <code>loads</code> — текст → Python. FastAPI робить це сам.</div>
+</section>
+
+<section class="s">
+  <div class="k">HTTP</div>
+  <h1>Із чого складається HTTP-запит</h1>
+  <pre class="term sm">POST /api/tasks?notify=true HTTP/1.1          <span class="y">← метод + шлях + query</span>
+Host: 127.0.0.1:8000
+Content-Type: application/json                <span class="y">← заголовки (headers)</span>
+
+{"title": "Купити каву", "done": false}       <span class="y">← тіло (body)</span></pre>
+  <pre class="term sm">HTTP/1.1 201 Created                          <span class="y">← код відповіді</span>
+content-type: application/json
+
+{"title": "Купити каву", "done": false, "id": 1}</pre>
+  <div class="cols3">
+    <div class="card"><h2>Path-параметр</h2><p><code>/api/tasks/<b>7</b></code> — частина адреси: <i>який саме</i> об'єкт</p></div>
+    <div class="card"><h2>Query-параметр</h2><p>після <code>?</code>, через <code>&amp;</code>: <code>?done=true&amp;limit=5</code> — фільтр, пошук, сторінка</p></div>
+    <div class="card"><h2>Заголовки</h2><p>службові дані: формат тіла (<code>Content-Type</code>), токен доступу (<code>Authorization</code>)</p></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">HTTP</div>
+  <h1>HTTP-методи = CRUD</h1>
+  <p style="margin-top:-8px;font-size:15px"><b>CRUD</b> — Create, Read, Update, Delete: чотири базові дії з будь-якими даними. Метод каже серверу, <i>що</i> зробити.</p>
+  <table>
+    <tr><th>Метод</th><th>Що робить</th><th>Приклад</th><th>Тіло</th><th>SQL</th></tr>
+    <tr><td><span class="m GET">GET</span></td><td>прочитати</td><td><code>GET /api/tasks/7</code></td><td>немає</td><td><code>SELECT</code></td></tr>
+    <tr><td><span class="m POST">POST</span></td><td>створити новий</td><td><code>POST /api/tasks</code></td><td>новий об'єкт</td><td><code>INSERT</code></td></tr>
+    <tr><td><span class="m PUT">PUT</span></td><td>замінити повністю</td><td><code>PUT /api/tasks/7</code></td><td>увесь об'єкт</td><td><code>UPDATE</code> усіх полів</td></tr>
+    <tr><td><span class="m PATCH">PATCH</span></td><td>змінити частину</td><td><code>PATCH /api/tasks/7</code></td><td>лише зміни</td><td><code>UPDATE</code> деяких</td></tr>
+    <tr><td><span class="m DELETE">DELETE</span></td><td>видалити</td><td><code>DELETE /api/tasks/7</code></td><td>немає</td><td><code>DELETE</code></td></tr>
+  </table>
+  <div class="cols">
+    <div class="note blue"><b>Безпечний:</b> <code>GET</code> нічого не змінює на сервері.</div>
+    <div class="note blue"><b>Ідемпотентні:</b> <code>GET</code>, <code>PUT</code>, <code>DELETE</code> — повтор дає той самий стан. <code>POST</code> двічі — два записи.</div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">HTTP</div>
+  <h1>REST: як називати адреси</h1>
+  <p style="margin-top:-8px;font-size:15px"><b>REST</b> — загальноприйнятий стиль API поверх HTTP: кожна сутність має свою адресу, дію задає метод, відповідь у JSON, кожен запит самодостатній (сервер не пам'ятає попередніх).</p>
+  <div class="cols">
+    <div class="card"><h2 class="ok">Так</h2>
+<pre class="xs" style="box-shadow:none;padding:6px 0;border:0">GET    /api/tasks
+GET    /api/tasks/7
+POST   /api/tasks
+PATCH  /api/tasks/7
+DELETE /api/tasks/7
+GET    /api/users/3/tasks</pre></div>
+    <div class="card"><h2 class="err">Ні</h2>
+<pre class="xs" style="box-shadow:none;padding:6px 0;border:0">GET  /api/getTasks
+POST /api/createTask
+GET  /api/deleteTask?id=7
+POST /api/tasks/7/update</pre></div>
+  </div>
+  <ul>
+    <li>Адреса — <b>іменник у множині</b> (ресурс), дія — <b>метод</b>. Вкладеність показує зв'язок: завдання користувача 3</li>
+    <li>Префікс <code>/api/</code> відокремлює дані від HTML-сторінок</li>
+  </ul>
+</section>
+
+<section class="s">
+  <div class="k">HTTP</div>
+  <h1>Коди відповіді</h1>
+  <div class="cols">
+    <div class="card"><h2 class="ok">2xx — усе добре</h2>
+      <div class="code-grid"><span class="big ok">200</span><span>OK</span><span class="big ok">201</span><span>Created — створено (POST)</span><span class="big ok">204</span><span>No Content — видалено, тіла немає</span></div></div>
+    <div class="card"><h2 class="warn">4xx — помилка клієнта</h2>
+      <div class="code-grid"><span class="big warn">400</span><span>Bad Request</span><span class="big warn">401 / 403</span><span>не залогінений / немає прав</span><span class="big warn">404</span><span>Not Found</span><span class="big warn">409</span><span>Conflict — вже зайнято</span><span class="big warn">422</span><span>дані не пройшли валідацію</span></div></div>
+  </div>
+  <div class="cols">
+    <div class="card"><h2>3xx — перенаправлення</h2><p><span class="big">303</span> &nbsp;«тепер відкрий іншу адресу» — після форми</p></div>
+    <div class="card"><h2 class="err">5xx — помилка сервера</h2><p><span class="big err">500</span> &nbsp;у нашому коді впав виняток → дивимось <b>логи</b></p></div>
+  </div>
+</section>
+
+<!-- ============================== 2. FastAPI ============================== -->
+<section class="s sec"><div class="num">02</div><h1>FastAPI</h1><p>від «Hello» до повного CRUD</p></section>
+
+<section class="s">
+  <div class="k">FastAPI</div>
+  <h1>Чому FastAPI і що в ньому нового</h1>
+  <ul>
+    <li><b>Фреймворк</b> — каркас: маршрути, розбір запитів, помилки вже готові, ми пишемо лише логіку</li>
+    <li>Підказки типів (<code>int</code>, <code>str | None</code>) одночасно є валідацією і документацією</li>
+    <li><b>Pydantic</b> — бібліотека, яка за типами перевіряє дані й перетворює JSON ↔ об'єкти Python</li>
+    <li><b>OpenAPI</b> — стандарт опису API у JSON; з нього FastAPI сам будує <code>/docs</code> і <code>/redoc</code></li>
+    <li><code>fastapi dev</code> — запуск для розробки, <code>fastapi run</code> — на сервері (продакшен)</li>
+  </ul>
+  <div class="cols3">
+    <div class="card"><h2>Flask</h2><p>старіший мінімалістичний фреймворк; валідацію й документацію дописуємо самі</p></div>
+    <div class="card"><h2>Django REST / Ninja</h2><p>API для Django — великого фреймворку з адмінкою і роботою з БД</p></div>
+    <div class="card"><h2>Litestar</h2><p>новий конкурент FastAPI з тими самими ідеями</p></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">FastAPI</div>
+  <h1>Встановлення і запуск</h1>
+  <div class="cols">
+    <pre class="term sm">python -m venv .venv
+.venv\Scripts\activate          <span class="g"># Windows</span>
+pip install "fastapi[standard]"
+
+cd api_demo
+fastapi dev main.py</pre>
+    <pre class="sm">api_demo/
+├── main.py           <span class="cm"># API + логування</span>
+├── static/
+│   ├── index.html    <span class="cm"># сторінка з fetch</span>
+│   └── style.css
+├── templates/
+│   └── tasks.html    <span class="cm"># шаблон Jinja2</span>
+└── api.log           <span class="cm"># з'явиться сам</span></pre>
+  </div>
+  <pre class="term xs"><span class="gr">INFO</span>     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+<span class="gr">INFO</span>     Started reloader process using WatchFiles</pre>
+  <div class="note"><b>venv</b> — окрема папка з пакетами саме для цього проєкту. <b>uvicorn</b> — сервер, що приймає HTTP-запити й передає їх у FastAPI. <code>[standard]</code> ставить його разом із CLI і Jinja2. <code>dev</code> перезапускає сервер після кожного збереження файла.</div>
+</section>
+
+<section class="s">
+  <div class="k">FastAPI</div>
+  <h1>Перше API</h1>
+  <pre class="hl">from fastapi import FastAPI
+
+app = FastAPI(title="Tasks API", version="1.0")
+
+@app.get("/hello")
+def hello(name: str = "світ"):
+    return {"message": f"Привіт, {name}!"}     # dict → JSON</pre>
+  <pre class="term">GET /hello              <span class="y">→</span> {"message": "Привіт, світ!"}
+GET /hello?name=Оля     <span class="y">→</span> {"message": "Привіт, Оля!"}</pre>
+  <div class="note"><code>app</code> — сам застосунок. <code>@app.get("/hello")</code> — <b>декоратор</b> (рядок з <code>@</code> над функцією): «коли прийде <b>GET</b> на <code>/hello</code>, виклич цю функцію». Аргументи функції стають параметрами запиту, а <code>return</code> — відповіддю.</div>
+</section>
+
+<section class="s">
+  <div class="k">FastAPI</div>
+  <h1>Path-параметри</h1>
+  <pre class="hl">from fastapi import Path as PathParam
+
+@app.get("/api/tasks/{task_id}")
+def get_task(task_id: int = PathParam(ge=1)) -> Task:
+    return find_task(task_id)</pre>
+  <table>
+    <tr><th>Запит</th><th>Результат</th></tr>
+    <tr><td><code>GET /api/tasks/1</code></td><td><span class="ok"><b>200</b></span> &nbsp;<code>task_id = 1</code> (уже <code>int</code>, не рядок)</td></tr>
+    <tr><td><code>GET /api/tasks/42</code></td><td><span class="warn"><b>404</b></span> &nbsp;такого завдання немає — це перевіряє наш код</td></tr>
+    <tr><td><code>GET /api/tasks/abc</code></td><td><span class="warn"><b>422</b></span> &nbsp;<code>int_parsing</code> — FastAPI сам, функція не викликається</td></tr>
+    <tr><td><code>GET /api/tasks/0</code></td><td><span class="warn"><b>422</b></span> &nbsp;<code>ge=1</code>: має бути ≥ 1</td></tr>
+  </table>
+  <div class="note"><code>{task_id}</code> у шляху + аргумент з тим самим ім'ям = path-параметр. <code>ge</code>/<code>le</code> — greater / less or equal (≥, ≤). <code>Path</code> імпортуємо як <code>PathParam</code>, щоб не сплутати з <code>pathlib.Path</code>.</div>
+</section>
+
+<section class="s">
+  <div class="k">FastAPI</div>
+  <h1>Query-параметри</h1>
+  <p style="margin-top:-8px;font-size:15px">Частина адреси після <code>?</code>. Шлях каже, <b>що</b> беремо (<code>/tasks/7</code>), query — <b>як</b>: фільтр, пошук, сортування, сторінки.</p>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;align-items:start">
+  <pre class="hl xs" style="font-size:11px;margin:0">from fastapi import Query
+
+@app.get("/api/tasks")
+def list_tasks(
+    done: bool | None = Query(default=None, description="Фільтр: виконані чи ні"),
+    q: str | None = Query(default=None, description="Пошук у назві"),
+    limit: int = Query(default=20, ge=1, le=100),  # 1…100
+) -> list[Task]:
+    log.debug("Фільтри: done=%s q=%s limit=%s", done, q, limit)
+    result = list(tasks.values())
+    if done is not None:                              # None = фільтр не задано
+        result = [t for t in result if t.done == done]
+    if q:
+        result = [t for t in result if q.lower() in t.title.lower()]
+    return result[:limit]</pre>
+    <table style="font-size:13px">
+      <tr><th>Запит</th><th>Результат</th></tr>
+      <tr><td><code>/api/tasks</code></td><td>перші 20</td></tr>
+      <tr><td><code>?done=true</code></td><td>лише виконані</td></tr>
+      <tr><td><code>?q=кав&amp;limit=5</code></td><td>до 5 з «кав» у назві</td></tr>
+      <tr><td><code>?limit=500</code></td><td><b class="warn">422</b>: більше за <code>le=100</code></td></tr>
+    </table>
+  </div>
+  <div class="cols">
+      <div class="note blue" style="font-size:13.5px;padding:7px 12px;margin:0">Аргумент функції, якого <b>немає</b> в шляху, FastAPI вважає query-параметром. Тип перевіряється й перетворюється сам: <code>?limit=abc</code> → 422.</div>
+      <div class="note" style="font-size:13.5px;padding:7px 12px;margin:0"><code>bool | None = None</code> — «bool або нічого»: параметр необов'язковий. <code>Query(...)</code> додає обмеження (<code>ge</code> ≥, <code>le</code> ≤) й опис, які видно в <code>/docs</code>.</div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">FastAPI</div>
+  <h1>Тіло запиту: моделі Pydantic</h1>
+  <p style="margin-top:-8px;font-size:15px">Модель — клас, що описує форму даних. Успадковуємо <code>BaseModel</code>, поля пишемо з типами; <code>Field(...)</code> додає правила до поля.</p>
+  <pre class="hl xs">from pydantic import BaseModel, Field
+
+class TaskIn(BaseModel):            # що клієнт надсилає в POST і PUT
+    title: str = Field(min_length=1, max_length=100, examples=["Купити каву"])
+    done: bool = False
+
+class TaskUpdate(BaseModel):        # PATCH: усі поля необов'язкові
+    title: str | None = Field(default=None, min_length=1, max_length=100)
+    done: bool | None = None
+
+class Task(TaskIn):                 # що повертає сервер: + id
+    id: int</pre>
+  <div class="cols3">
+    <div class="card"><h2>Валідація</h2><p>типи, довжина, діапазон — інакше <b>422</b> з поясненням</p></div>
+    <div class="card"><h2>Перетворення</h2><p><code>"true"</code> → <code>True</code>, JSON → об'єкт з атрибутами</p></div>
+    <div class="card"><h2>Документація</h2><p>схеми й приклади з'являються в <code>/docs</code></p></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">FastAPI</div>
+  <h1>POST: створюємо</h1>
+  <pre class="hl sm">@app.post("/api/tasks", status_code=201)
+def create_task(data: TaskIn) -> Task:        # тіло JSON → TaskIn
+    global next_id
+    task = Task(id=next_id, **data.model_dump())
+    tasks[next_id] = task
+    next_id += 1
+    log.info("Створено завдання %s: %r", task.id, task.title)
+    return task                               # Task → JSON</pre>
+  <div class="cols3">
+    <div class="card"><h2>Аргумент-модель = тіло</h2><p><code>data.title</code>, <code>data.done</code> вже перевірені. <code>model_dump()</code> → звичайний <code>dict</code>, <code>**</code> розпаковує його в аргументи.</p></div>
+    <div class="card"><h2><code>-&gt; Task</code> = відповідь</h2><p>FastAPI відфільтрує зайві поля й покаже схему в <code>/docs</code>. <code>status_code=201</code> — «створено».</p></div>
+    <div class="card"><h2>«База» в пам'яті</h2><p><code>tasks</code> — словник <code>{id: Task}</code>, зникає після перезапуску. <code>global next_id</code> — лічильник id поза функцією.</p></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">FastAPI</div>
+  <h1>PUT і PATCH: у чому різниця</h1>
+  <p style="margin-top:-10px;font-size:14.5px"><b>PUT</b> замінює об'єкт цілком: клієнт надсилає всі поля, як нову версію документа. <b>PATCH</b> змінює лише надіслані поля, решта лишається як була. Обидва повертають <b>404</b>, якщо id немає (<code>find_task</code>).</p>
+  <div class="cols">
+    <pre class="hl xs" style="font-size:11px">@app.put("/api/tasks/{task_id}")
+def replace_task(task_id: int, data: TaskIn) -> Task:
+    find_task(task_id)                  # немає → 404
+    # TaskIn: title обов'язковий → усі поля нові
+    tasks[task_id] = Task(id=task_id, **data.model_dump())
+    return tasks[task_id]</pre>
+    <pre class="hl xs" style="font-size:11px">@app.patch("/api/tasks/{task_id}")
+def update_task(task_id: int, data: TaskUpdate) -> Task:
+    task = find_task(task_id)
+    changes = data.model_dump(exclude_unset=True)  # лише надіслане
+    updated = task.model_copy(update=changes)      # стара + зміни
+    tasks[task_id] = updated
+    return updated</pre>
+  </div>
+  <table>
+    <tr><th style="width:90px">Метод</th><th>Надіслали</th><th>Стало (було <code>{"title": "Купити каву", "done": false}</code>)</th></tr>
+    <tr><td><span class="m PUT">PUT</span></td><td><code>{"done": true}</code></td><td><code>title</code> обов'язковий → <b class="warn">422</b></td></tr>
+    <tr><td><span class="m PUT">PUT</span></td><td><code>{"title": "Чай", "done": true}</code></td><td><code>{"title": "Чай", "done": true}</code></td></tr>
+    <tr><td><span class="m PATCH">PATCH</span></td><td><code>{"done": true}</code></td><td><code>{"title": "Купити каву", "done": true}</code></td></tr>
+  </table>
+  <div class="note" style="font-size:13.5px;padding:7px 12px"><code>exclude_unset=True</code> — лише поля, які клієнт справді надіслав (без нього <code>title</code> прийшов би як <code>None</code> і затер назву). <code>model_copy(update=...)</code> — копія об'єкта з заміненими полями. На практиці форми редагування частіше шлють PATCH.</div>
+</section>
+
+<section class="s">
+  <div class="k">FastAPI</div>
+  <h1>DELETE і помилки: HTTPException</h1>
+  <pre class="hl sm">from fastapi import HTTPException
+
+def find_task(task_id: int) -> Task:          # спільна перевірка для GET, PUT, PATCH, DELETE
+    if task_id not in tasks:
+        log.warning("Завдання %s не знайдено", task_id)
+        raise HTTPException(status_code=404, detail="Завдання не знайдено")
+    return tasks[task_id]
+
+@app.delete("/api/tasks/{task_id}", status_code=204)
+def delete_task(task_id: int) -> None:
+    find_task(task_id)
+    del tasks[task_id]
+    log.info("Видалено завдання %s", task_id)</pre>
+  <pre class="term xs">GET /api/tasks/42   <span class="y">→</span> 404  {"detail": "Завдання не знайдено"}</pre>
+  <div class="note"><code>raise HTTPException</code> одразу зупиняє функцію і повертає клієнту код; <code>detail</code> — текст помилки для клієнта. <b>204</b> — успіх без тіла.</div>
+</section>
+
+<section class="s">
+  <div class="k">FastAPI</div>
+  <h1>Шлях запиту всередині FastAPI</h1>
+  <div class="row" style="flex-wrap:wrap; row-gap:10px">
+    <div class="box">HTTP-запит</div><div class="arrow">→</div>
+    <div class="box y2">middleware<br><small>лог, CORS</small></div><div class="arrow">→</div>
+    <div class="box">маршрут<br><small>метод + шлях</small></div><div class="arrow">→</div>
+    <div class="box">валідація<br><small>Pydantic</small></div><div class="arrow">→</div>
+    <div class="box gr2">ваша функція</div><div class="arrow">→</div>
+    <div class="box">JSON</div>
+  </div>
+  <table>
+    <tr><th>Що пішло не так</th><th>Код</th><th>Хто відповідає</th></tr>
+    <tr><td>немає такого шляху</td><td><b class="warn">404</b></td><td>FastAPI, функція не викликається</td></tr>
+    <tr><td>шлях є, а метод інший (DELETE на <code>/api/tasks</code>)</td><td><b class="warn">405</b></td><td>FastAPI</td></tr>
+    <tr><td>дані не пройшли перевірку</td><td><b class="warn">422</b></td><td>Pydantic, функція не викликається</td></tr>
+    <tr><td><code>raise HTTPException(404)</code></td><td><b class="warn">404</b></td><td>ваш код</td></tr>
+    <tr><td>непійманий виняток у функції</td><td><b class="err">500</b></td><td>ваш код → шукаємо в логах</td></tr>
+  </table>
+  <div class="note" style="padding:7px 14px"><b>Middleware</b> («прошарок») — код, що виконується до і після <i>кожного</i> запиту: лог, CORS, перевірка токена.</div>
+</section>
+
+<!-- ============================== 3. База даних ============================== -->
+<section class="s sec"><div class="num">03</div><h1>API + база даних</h1><p>з'єднання, Depends, пул з'єднань, sync і async</p></section>
+
+<section class="s">
+  <div class="k">База даних</div>
+  <h1>Чому не словник і що таке з'єднання</h1>
+  <div class="cols">
+    <div class="card"><h2>Словник у пам'яті</h2><p>Зникає після кожного перезапуску сервера. Якщо запустити дві копії сервера, у кожної буде свій словник. Годиться лише для навчання.</p></div>
+    <div class="card"><h2>З'єднання (connection)</h2><p>Відкритий канал між програмою і базою. Для PostgreSQL/MySQL це мережеве підключення з логіном і паролем — <b>відкривати його дорого</b>, а сервер БД дозволяє лише обмежену кількість (PostgreSQL — 100 за замовчуванням).</p></div>
+  </div>
+  <table>
+    <tr><th>Як підключатися</th><th>Оцінка</th><th>Чому</th></tr>
+    <tr><td>одне глобальне з'єднання на весь сервер</td><td><b class="err">погано</b></td><td>запити з різних потоків заважають один одному, одна помилка ламає всіх</td></tr>
+    <tr><td>нове з'єднання на кожен запит</td><td><b class="warn">нормально</b></td><td>просто й надійно; для SQLite і навчальних проєктів досить, під навантаженням повільно</td></tr>
+    <tr><td><b>пул з'єднань</b></td><td><b class="ok">стандарт</b></td><td>з'єднання відкриваються заздалегідь і перевикористовуються — так роблять у продакшені</td></tr>
+  </table>
+</section>
+
+<section class="s">
+  <div class="k">База даних · SQLite</div>
+  <h1>З'єднання на кожен запит: Depends</h1>
+  <pre class="hl xs">import sqlite3
+from fastapi import Depends
+
+def get_db():
+    conn = sqlite3.connect("tasks.db", check_same_thread=False)
+    conn.row_factory = sqlite3.Row             # row["title"] замість row[1]
+    try:
+        yield conn                             # ← тут виконується ендпоінт
+    finally:
+        conn.close()                           # завжди, навіть якщо ендпоінт впав
+
+@app.get("/api/tasks/{task_id}")
+def get_task(task_id: int, db: sqlite3.Connection = Depends(get_db)) -> Task: ...</pre>
+  <div class="row" style="gap:8px">
+    <div class="box" style="font-size:13px">запит</div><div class="arrow">→</div>
+    <div class="box y2" style="font-size:13px">get_db() до <code>yield</code><br><small>відкрити</small></div><div class="arrow">→</div>
+    <div class="box gr2" style="font-size:13px">ендпоінт<br><small>отримує <code>db</code></small></div><div class="arrow">→</div>
+    <div class="box y2" style="font-size:13px"><code>finally</code><br><small>закрити</small></div>
+  </div>
+  <div class="note" style="font-size:14px;padding:7px 14px"><b>Depends</b> (впровадження залежностей): FastAPI сам викликає <code>get_db</code>, передає результат в аргумент <code>db</code> і прибирає після відповіді. <code>check_same_thread=False</code> — бо FastAPI може відкрити з'єднання в одному потоці, а виконати ендпоінт в іншому.</div>
+</section>
+
+<section class="s">
+  <div class="k">База даних · SQLite</div>
+  <h1>Ендпоінти з базою</h1>
+  <pre class="hl xs" style="font-size:11.5px;line-height:1.4">@app.get("/api/tasks")
+def list_tasks(db: sqlite3.Connection = Depends(get_db)) -> list[Task]:
+    rows = db.execute("SELECT * FROM tasks ORDER BY id").fetchall()
+    return [Task(id=r["id"], title=r["title"], done=bool(r["done"])) for r in rows]
+
+@app.post("/api/tasks", status_code=201)
+def create_task(data: TaskIn, db: sqlite3.Connection = Depends(get_db)) -> Task:
+    cur = db.execute("INSERT INTO tasks (title, done) VALUES (?, ?)", (data.title, int(data.done)))
+    db.commit()
+    return Task(id=cur.lastrowid, **data.model_dump())
+
+@app.delete("/api/tasks/{task_id}", status_code=204)
+def delete_task(task_id: int, db: sqlite3.Connection = Depends(get_db)) -> None:
+    cur = db.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+    db.commit()
+    if cur.rowcount == 0:                      # нічого не видалили → такого id немає
+        raise HTTPException(status_code=404, detail="Завдання не знайдено")</pre>
+  <div class="cols3">
+    <div class="card" style="padding:9px 14px"><h2><code>?</code> замість f-рядка</h2><p>захист від SQL-ін'єкції (минула лекція)</p></div>
+    <div class="card" style="padding:9px 14px"><h2><code>commit()</code></h2><p>після змін, інакше вони не збережуться</p></div>
+    <div class="card" style="padding:9px 14px"><h2><code>lastrowid</code>, <code>rowcount</code></h2><p>id нового рядка; скільки змінено (0 → 404)</p></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">База даних</div>
+  <h1>lifespan: старт і зупинка сервера</h1>
+  <p style="margin-top:-10px;font-size:14.5px">Код, який виконується <b>один раз</b> на весь час роботи сервера, а не на кожен запит.</p>
+  <pre class="hl xs" style="font-size:11px;line-height:1.38">from contextlib import asynccontextmanager
+
+@asynccontextmanager                           # функція з yield → як with: вхід і вихід
+async def lifespan(app: FastAPI):
+    conn = sqlite3.connect("tasks.db")         # ДО yield — один раз при старті
+    conn.execute("""CREATE TABLE IF NOT EXISTS tasks (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        title TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0)""")
+    conn.commit(); conn.close()
+    yield                                      # ← сервер працює й приймає запити
+    log.info("Сервер зупиняється")             # ПІСЛЯ yield — при зупинці
+
+app = FastAPI(title="Tasks API + SQLite", lifespan=lifespan)   # FastAPI викличе сам</pre>
+  <div class="cols">
+    <div class="card" style="padding:8px 14px"><h2>Старт (до <code>yield</code>)</h2><p style="font-size:14px">створити таблиці, відкрити пул з'єднань, завантажити ML-модель чи налаштування. Поки це не завершиться, сервер не приймає запитів.</p></div>
+    <div class="card" style="padding:8px 14px"><h2>Зупинка (після <code>yield</code>)</h2><p style="font-size:14px">спрацьовує на Ctrl+C чи перезапуск: закрити пул (<code>engine.dispose()</code>), дописати лог, звільнити ресурси.</p></div>
+  </div>
+  <div class="note" style="padding:6px 14px;font-size:13.5px"><code>lifespan</code> — сучасний спосіб. У старих туторіалах трапляється <code>@app.on_event("startup")</code>: він застарів.</div>
+</section>
+
+<section class="s">
+  <div class="k">Пул з'єднань</div>
+  <h1>Пул з'єднань: що це</h1>
+  <div class="row" style="gap:10px;align-items:stretch">
+    <div style="display:flex;flex-direction:column;gap:6px;justify-content:center">
+      <div class="box" style="font-size:13px">запит 1</div><div class="box" style="font-size:13px">запит 2</div><div class="box" style="font-size:13px">запит 3</div>
+    </div>
+    <div class="arrow" style="align-self:center">⇄ беруть<br>і повертають ⇄</div>
+    <div class="box y2" style="display:flex;flex-direction:column;gap:6px;padding:10px 14px">
+      <b>Пул</b>
+      <div class="row" style="gap:6px"><span class="m GET" style="min-width:0">з'єдн. 1</span><span class="m GET" style="min-width:0">з'єдн. 2</span><span class="m POST" style="min-width:0">вільне</span><span class="m POST" style="min-width:0">вільне</span><span class="m POST" style="min-width:0">вільне</span></div>
+      <small>відкриті заздалегідь, живуть увесь час роботи сервера</small>
+    </div>
+    <div class="arrow" style="align-self:center">⇄</div>
+    <div class="box" style="align-self:center">База даних<br><small>PostgreSQL</small></div>
+  </div>
+  <ol style="font-size:15.5px">
+    <li>При старті пул відкриває кілька з'єднань (<code>pool_size</code>)</li>
+    <li>Запит <b>бере</b> вільне з'єднання, після відповіді <b>повертає</b> його в пул, а не закриває</li>
+    <li>Усі зайняті → пул відкриває тимчасові (<code>max_overflow</code>) або запит чекає (<code>pool_timeout</code>)</li>
+  </ol>
+  <div class="note">Як візки в супермаркеті: їх не виготовляють для кожного покупця і не викидають після покупок. Беруть вільний і повертають. Виграш: <b>швидше</b> (не відкриваємо з'єднання щоразу) і <b>безпечніше для БД</b> (кількість з'єднань під контролем).</div>
+</section>
+
+<section class="s">
+  <div class="k">Пул з'єднань</div>
+  <h1>Пул у коді: SQLAlchemy</h1>
+  <pre class="hl xs" style="font-size:11.5px;line-height:1.4">from sqlalchemy import Connection, create_engine, text
+
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///tasks_pool.db")
+# PostgreSQL: "postgresql+psycopg://user:password@localhost:5432/tasks"
+
+engine = create_engine(              # ОДИН на весь застосунок
+    DATABASE_URL,
+    pool_size=5,          # скільки з'єднань тримати відкритими постійно
+    max_overflow=10,      # скільки ще можна відкрити тимчасово в пікові хвилини
+    pool_timeout=30,      # скільки секунд чекати вільне, потім помилка
+    pool_recycle=1800,    # перевідкривати з'єднання, старші за 30 хв
+    pool_pre_ping=True,   # перед видачею перевірити, що з'єднання живе
+)
+
+def get_db():
+    with engine.connect() as conn:   # взяти з пулу
+        yield conn                   # після with з'єднання повертається в пул
+
+# в ендпоінті: db: Connection = Depends(get_db)
+row = db.execute(text("SELECT * FROM tasks WHERE id = :id"), {"id": task_id}).mappings().first()</pre>
+  <div class="note" style="font-size:14px;padding:7px 14px"><b>SQLAlchemy</b> — найпопулярніша бібліотека для SQL-баз у Python. <b>engine</b> = пул + знання про конкретну БД. <code>text()</code> — звичайний SQL, <code>:id</code> — параметр замість <code>?</code>. Перейти з SQLite на PostgreSQL — змінити лише <code>DATABASE_URL</code>.</div>
+</section>
+
+<section class="s">
+  <div class="k">Пул з'єднань</div>
+  <h1>Пул у роботі і типові помилки</h1>
+  <p style="font-size:15px;margin-top:-6px">20 одночасних POST-запитів до <code>main_pool.py</code>, рядок із лога:</p>
+  <pre class="term xs">Pool size: 5  Connections in pool: 4  Current Overflow: 10  Current Checked out connections: 11</pre>
+  <p style="font-size:14.5px;margin-top:-6px">5 постійних з'єднань + 10 тимчасових; 11 зараз видано запитам, 4 вільні в пулі. Решта запитів чекає.</p>
+  <pre class="term xs"><span class="r">TimeoutError: QueuePool limit of size 2 overflow 0 reached, connection timed out, timeout 1.00</span></pre>
+  <table>
+    <tr><th>Помилка</th><th>Що станеться</th></tr>
+    <tr><td>з'єднання не повертається (немає <code>with</code> / <code>finally</code>)</td><td>пул вичерпується → <code>TimeoutError</code> вище, сервер «зависає»</td></tr>
+    <tr><td>забули <code>commit()</code></td><td>відповідь 201, але в базі нічого немає</td></tr>
+    <tr><td><code>pool_size</code> × кількість копій сервера &gt; ліміт БД</td><td>БД відмовляє в нових з'єднаннях</td></tr>
+    <tr><td>створювати <code>engine</code> всередині ендпоінта</td><td>новий пул на кожен запит — сенс пулу зникає</td></tr>
+  </table>
+  <div class="note blue" style="font-size:14px;padding:7px 14px">Далі: <b>ORM</b> (SQLAlchemy ORM, <b>SQLModel</b> від автора FastAPI) — таблиці як класи Python, без ручного SQL. Для <code>async def</code>-ендпоінтів — асинхронний пул (<code>asyncpg</code>, SQLAlchemy async).</div>
+</section>
+
+<section class="s">
+  <div class="k">Синхронно чи асинхронно</div>
+  <h1>def чи async def: синхронні й асинхронні запити</h1>
+  <div class="cols">
+    <div class="card" style="padding:10px 16px"><h2><code>def</code> — синхронно</h2><p style="font-size:14px">Код іде по черзі: поки чекаємо БД чи мережу, потік стоїть. FastAPI запускає <code>def</code>-ендпоінти в <b>пулі потоків</b> (близько 40 потоків), тож інші запити не чекають. Для <code>sqlite3</code>, <code>requests</code>, звичайного SQLAlchemy.</p></div>
+    <div class="card" style="padding:10px 16px"><h2><code>async def</code> + <code>await</code> — асинхронно</h2><p style="font-size:14px"><code>await</code> віддає керування: поки один запит чекає, <b>цикл подій</b> (event loop) в одному потоці обслуговує інші. Тисячі одночасних очікувань. Лише з async-бібліотеками: <code>httpx.AsyncClient</code>, <code>asyncpg</code>, SQLAlchemy async.</p></div>
+  </div>
+  <div class="cols">
+    <pre class="hl xs" style="font-size:11.5px">@app.get("/sync")
+def sync_endpoint():
+    time.sleep(1)           # блокує лише свій потік
+    return {"ok": True}
+
+@app.get("/async")
+async def async_endpoint():
+    await asyncio.sleep(1)  # чекає, не блокуючи
+    return {"ok": True}
+
+@app.get("/bad")
+async def bad_endpoint():
+    time.sleep(1)           # без await → стоїть ВЕСЬ сервер
+    return {"ok": True}</pre>
+    <div>
+      <p style="font-size:14px;margin:0 0 6px">10 одночасних запитів, кожен «працює» 1 с (<code>api_demo/sync_async.py</code>):</p>
+      <pre class="term xs">/sync    1.1 с   <span class="g">← паралельно в потоках</span>
+/async   1.0 с   <span class="g">← паралельно в циклі подій</span>
+<span class="r">/bad    10.0 с   ← по черзі, один за одним</span></pre>
+      <div class="note red" style="font-size:13.5px;padding:7px 12px;margin-top:8px">Головна помилка: <code>requests.get</code>, <code>time.sleep</code>, <code>sqlite3</code> усередині <code>async def</code>. Не впевнені, що бібліотека асинхронна, — пишіть <code>def</code>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 4. /docs ============================== -->
+<section class="s sec"><div class="num">04</div><h1>/docs і тестування API</h1><p>Swagger UI, ReDoc, Postman, Bruno</p></section>
+
+<section class="s">
+  <div class="k">Swagger UI</div>
+  <h1>/docs — Swagger UI</h1>
+  <p style="margin-top:-6px;font-size:15.5px"><b>Swagger UI</b> — сторінка, яка читає опис OpenAPI і малює форму для кожного ендпоінта: можна надіслати запит без жодного коду. Адреса: <code>http://127.0.0.1:8000/docs</code></p>
+  <img class="shot" src="../images/api_01_swagger.jpg" style="width:700px">
+  <p style="font-size:14px;color:#6b7280">Групи — це <code>tags</code>, підписи — <code>summary</code>, колір — HTTP-метод.</p>
+</section>
+
+<section class="s">
+  <div class="k">Swagger UI</div>
+  <h1>Що з коду потрапляє в /docs</h1>
+  <pre class="hl sm">app = FastAPI(
+    title="Tasks API",                         # заголовок сторінки
+    version="1.0",                             # сірий бейдж
+    description="Навчальне API: список завдань.",
+)
+
+@app.get("/api/tasks", tags=["tasks"], summary="Список завдань")
+def list_tasks(q: str | None = Query(default=None, description="Пошук у назві")): ...
+
+class TaskIn(BaseModel):
+    title: str = Field(min_length=1, examples=["Купити каву"])   # приклад у формі
+
+@app.get("/", include_in_schema=False)        # сховати з /docs (HTML-сторінка)</pre>
+  <div class="note">Опис API живе в коді, а не в окремому документі, тож він не застаріває. Сирий опис: <code>/openapi.json</code>.</div>
+</section>
+
+<section class="s">
+  <div class="k">Swagger UI</div>
+  <h1>Try it out: GET з параметрами</h1>
+  <div class="cols" style="grid-template-columns: minmax(0,0.85fr) minmax(0,1fr)">
+    <div><img class="shot" src="../images/api_02_query_params.jpg" style="width:100%;max-height:300px;object-fit:cover;object-position:top"><p style="font-size:13.5px;color:#6b7280;margin-top:6px">1. Розгорнути → <b>Try it out</b> → заповнити → <b>Execute</b></p></div>
+    <div><img class="shot" src="../images/api_03_query_response.jpg" style="width:100%"><p style="font-size:13.5px;color:#6b7280;margin-top:6px">2. Готовий <code>curl</code>, URL, код <b>200</b> і JSON</p></div>
+  </div>
+  <div class="note">Видно межі з коду: <code>limit</code> — <i>minimum 1, maximum 100</i>. Кирилиця в URL кодується: <code>кав</code> → <code>%D0%BA%D0%B0%D0%B2</code>.</div>
+</section>
+
+<section class="s">
+  <div class="k">Swagger UI</div>
+  <h1>Try it out: POST з помилкою</h1>
+  <div class="cols" style="grid-template-columns: minmax(0,1fr) minmax(0,1fr)">
+    <div><img class="shot" src="../images/api_04_post_request.jpg" style="width:100%"><p style="font-size:13.5px;color:#6b7280;margin-top:6px">Try it out → порожній <code>title</code> → Execute</p></div>
+    <div><img class="shot" src="../images/api_05_post_422.jpg" style="width:100%"></div>
+  </div>
+  <div class="note"><b>422</b>: <code>loc</code> — де помилка (<code>body → title</code>), <code>msg</code> — що не так. Клієнт точно знає, яке поле виправити.</div>
+</section>
+
+<section class="s">
+  <div class="k">Інструменти</div>
+  <h1>Чим ще тестувати API</h1>
+  <table>
+    <tr><th>Інструмент</th><th>Що це</th><th>Коли зручно</th></tr>
+    <tr><td><b>/docs</b> (Swagger UI)</td><td>вбудовано у FastAPI</td><td>перевірити своє API за хвилину</td></tr>
+    <tr><td><b>/redoc</b></td><td>гарна документація, без кнопок</td><td>дати почитати іншим</td></tr>
+    <tr><td><b>Postman</b></td><td>окрема програма, колекції, змінні оточення</td><td>чуже API, багато запитів, команда</td></tr>
+    <tr><td><b>Bruno</b></td><td>новий open-source аналог Postman, без акаунта</td><td>запити зберігаються файлами в git</td></tr>
+    <tr><td><b>REST Client</b> / Thunder Client</td><td>розширення VS Code</td><td>запити поруч із кодом</td></tr>
+    <tr><td><b>curl</b>, HTTPie</td><td>командний рядок</td><td>швидка перевірка, скрипти</td></tr>
+    <tr><td><b>httpx</b> / <code>TestClient</code></td><td>Python-код</td><td>автотести API</td></tr>
+  </table>
+</section>
+
+<section class="s">
+  <div class="k">Інструменти</div>
+  <h1>Файл .http у VS Code</h1>
+  <div class="cols">
+    <pre class="sm">### Список
+GET http://127.0.0.1:8000/api/tasks?done=false
+
+### Створити
+POST http://127.0.0.1:8000/api/tasks
+Content-Type: application/json
+
+{"title": "Купити каву"}
+
+### Позначити виконаним
+PATCH http://127.0.0.1:8000/api/tasks/1
+Content-Type: application/json
+
+{"done": true}</pre>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <ul style="font-size:15.5px">
+        <li>Розширення <b>REST Client</b></li>
+        <li>Файл <code>requests.http</code> поруч із кодом</li>
+        <li>Над кожним запитом з'являється <b>Send Request</b></li>
+        <li><code>###</code> розділяє запити</li>
+      </ul>
+      <p style="font-size:14px"><b>httpx</b> — бібліотека для HTTP-запитів з Python (сучасна заміна <code>requests</code>):</p>
+      <pre class="hl xs">import httpx
+
+r = httpx.post("http://127.0.0.1:8000/api/tasks",
+               json={"title": "Купити каву"})
+print(r.status_code, r.json())</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 4. Логування ============================== -->
+<section class="s sec"><div class="num">05</div><h1>Логування</h1><p>що відбувалося на сервері, коли нас не було поруч</p></section>
+
+<section class="s">
+  <div class="k">Логування</div>
+  <h1>Чому не print</h1>
+  <div class="cols">
+    <div class="card"><h2><code>print</code></h2><ul>
+      <li>немає часу і місця в коді</li>
+      <li>не відрізнити важливе від дрібниць</li>
+      <li>щоб вимкнути — видаляти з коду</li>
+      <li>лише в термінал, зникає після закриття</li></ul></div>
+    <div class="card"><h2><code>logging</code></h2><ul>
+      <li>час, рівень, модуль, рядок</li>
+      <li>рівні: показуємо лише потрібне</li>
+      <li>вмикаємо й вимикаємо одним рядком</li>
+      <li>одразу в термінал і у файл</li></ul></div>
+  </div>
+  <div class="note">Сервер працює днями без нас. Коли користувач каже «у мене не працювало вчора о 15:00», відповідь шукаємо в лог-файлі.</div>
+</section>
+
+<section class="s">
+  <div class="k">Логування</div>
+  <h1>Рівні логування</h1>
+  <table>
+    <tr><th>Рівень</th><th>Число</th><th>Коли</th><th>Приклад у нашому API</th></tr>
+    <tr><td><code>DEBUG</code></td><td>10</td><td>деталі для розробника</td><td>з якими фільтрами викликали список</td></tr>
+    <tr><td><code>INFO</code></td><td>20</td><td>звичайні події</td><td>прийшов запит, створено завдання</td></tr>
+    <tr><td><code class="warn">WARNING</code></td><td>30</td><td>дивно, але працюємо далі</td><td>завдання 42 не знайдено</td></tr>
+    <tr><td><code class="err">ERROR</code></td><td>40</td><td>операція не вдалася</td><td>виняток при обробці запиту</td></tr>
+    <tr><td><code class="err">CRITICAL</code></td><td>50</td><td>сервіс не може працювати</td><td>немає зв'язку з базою</td></tr>
+  </table>
+  <div class="note">Рівень — це поріг: <code>level=INFO</code> показує INFO і все, що вище. DEBUG буде приховано.</div>
+</section>
+
+<section class="s">
+  <div class="k">Логування</div>
+  <h1>Перший лог</h1>
+  <pre class="hl sm">import logging
+
+logging.basicConfig(level=logging.INFO)       # налаштувати один раз, на старті
+log = logging.getLogger("tasks_api")          # свій логер з іменем
+
+log.debug("Не покажеться: рівень нижчий за INFO")
+log.info("Створено завдання %s: %r", 1, "Купити каву")
+log.warning("Завдання %s не знайдено", 42)</pre>
+  <pre class="term sm">INFO:tasks_api:Створено завдання 1: 'Купити каву'
+WARNING:tasks_api:Завдання 42 не знайдено</pre>
+  <div class="note"><code>basicConfig</code> — загальне налаштування. <code>getLogger("ім'я")</code> — логер; ім'я видно в кожному рядку. <code>%s</code> — місце для значення, <code>%r</code> — значення в лапках. Пишіть <code>log.info("... %s", x)</code>, а не f-рядок: текст збирається, лише якщо рівень увімкнено.</div>
+</section>
+
+<section class="s">
+  <div class="k">Логування</div>
+  <h1>Формат рядка</h1>
+  <pre class="hl sm">LOG_FORMAT = "%(asctime)s | %(levelname)-7s | %(name)s | %(message)s"
+logging.basicConfig(level=logging.INFO, format=LOG_FORMAT)</pre>
+  <pre class="term xs">2026-12-03 20:03:38,923 | INFO    | tasks_api | Оновлено завдання 1: {'done': True}
+2026-12-03 20:03:38,938 | WARNING | tasks_api | Завдання 42 не знайдено</pre>
+  <table>
+    <tr><th>Поле</th><th>Що підставиться</th><th>Поле</th><th>Що підставиться</th></tr>
+    <tr><td><code>%(asctime)s</code></td><td>дата й час</td><td><code>%(filename)s</code></td><td>файл: <code>main.py</code></td></tr>
+    <tr><td><code>%(levelname)s</code></td><td>INFO, WARNING…</td><td><code>%(lineno)d</code></td><td>номер рядка</td></tr>
+    <tr><td><code>%(name)s</code></td><td>ім'я логера</td><td><code>%(funcName)s</code></td><td>назва функції</td></tr>
+    <tr><td><code>%(message)s</code></td><td>сам текст</td><td><code>-7s</code></td><td>вирівняти до 7 символів</td></tr>
+  </table>
+</section>
+
+<section class="s">
+  <div class="k">Логування</div>
+  <h1>Куди писати: handlers</h1>
+  <pre class="hl xs">from logging.handlers import RotatingFileHandler
+
+console = logging.StreamHandler()                 # у термінал
+console.setLevel(logging.INFO)
+
+file_handler = RotatingFileHandler(               # у файл: до 1 МБ, ще 3 старі копії
+    BASE_DIR / "api.log", maxBytes=1_000_000, backupCount=3, encoding="utf-8"
+)
+file_handler.setLevel(logging.DEBUG)              # у файл пишемо навіть DEBUG
+
+logging.basicConfig(level=logging.INFO, format=LOG_FORMAT, handlers=[console, file_handler])
+log = logging.getLogger("tasks_api")
+log.setLevel(logging.DEBUG)                       # наш логер: від DEBUG, чужі бібліотеки: від INFO</pre>
+  <div class="row">
+    <div class="box">log.debug(...)</div><div class="arrow">→</div>
+    <div class="box y2">логер <code>tasks_api</code><br><small>рівень DEBUG</small></div><div class="arrow">→</div>
+    <div class="box">термінал<br><small>INFO і вище</small></div>
+    <div class="box or">api.log<br><small>усе, з DEBUG</small></div>
+  </div>
+  <div class="note" style="font-size:14px;padding:7px 14px"><b>Логер</b> — хто пише, <b>handler</b> — куди (термінал, файл), <b>format</b> — як виглядає рядок. У кожного свій рівень. <b>Rotating</b>: файл на 1 МБ стає <code>api.log.1</code>, і починається новий.</div>
+</section>
+
+<section class="s">
+  <div class="k">Логування</div>
+  <h1>Лог кожного запиту: middleware</h1>
+  <pre class="hl sm">import time
+
+@app.middleware("http")                           # спрацьовує на КОЖЕН запит
+async def log_requests(request: Request, call_next):
+    start = time.perf_counter()
+    response = await call_next(request)           # тут виконується ендпоінт
+    ms = (time.perf_counter() - start) * 1000
+    log.info("%s %s -> %s (%.1f ms)", request.method, request.url.path, response.status_code, ms)
+    return response</pre>
+  <pre class="term xs">2026-12-03 20:03:38,900 | INFO    | tasks_api | POST /api/tasks -> 201 (12.7 ms)
+2026-12-03 20:03:38,942 | INFO    | tasks_api | GET /api/tasks/42 -> 404 (3.1 ms)
+2026-12-03 20:03:38,946 | INFO    | tasks_api | POST /api/tasks -> 422 (1.3 ms)
+<span class="g">INFO:     127.0.0.1:59268 - "PATCH /api/tasks/1 HTTP/1.1" 200 OK        ← а це вбудований лог uvicorn</span></pre>
+  <div class="note"><code>async def</code> + <code>await</code>: поки функція чекає, сервер обслуговує інші запити. <code>call_next(request)</code> передає запит далі, до ендпоінта, і повертає його відповідь.</div>
+</section>
+
+<section class="s">
+  <div class="k">Логування</div>
+  <h1>Помилки: log.exception</h1>
+  <pre class="hl sm">@app.get("/api/debug/error")
+def broken():
+    try:
+        return {"result": 1 / 0}
+    except ZeroDivisionError:
+        log.exception("Не вдалося порахувати результат")   # рівень ERROR + traceback
+        raise HTTPException(status_code=500, detail="Внутрішня помилка сервера")</pre>
+  <pre class="term xs"><span class="r">2026-12-03 20:03:38,957 | ERROR   | tasks_api | Не вдалося порахувати результат</span>
+Traceback (most recent call last):
+  File "...\api_demo\main.py", line 173, in broken
+    return {"result": 1 / 0}
+ZeroDivisionError: division by zero
+2026-12-03 20:03:38,960 | INFO    | tasks_api | GET /api/debug/error -> 500 (4.2 ms)</pre>
+  <div class="note red">Клієнту — коротке «внутрішня помилка», без деталей. Traceback — лише в лог. Деталі коду не мають виходити назовні.</div>
+</section>
+
+<section class="s">
+  <div class="k">Логування</div>
+  <h1>Страховка: глобальний обробник</h1>
+  <pre class="hl xs">from fastapi.responses import JSONResponse
+
+@app.exception_handler(Exception)
+async def unhandled_error(request: Request, exc: Exception):
+    log.exception("Помилка під час %s %s", request.method, request.url.path)
+    return JSONResponse(status_code=500, content={"detail": "Внутрішня помилка сервера"})</pre>
+  <p style="font-size:14.5px;margin-top:-4px"><code>@app.exception_handler(Exception)</code> реєструє функцію, яку FastAPI викличе, коли ендпоінт впав з винятком, що його ніхто не зловив. <code>Exception</code> — базовий клас, тобто «будь-яка помилка». <code>HTTPException</code> сюди не потрапляє: 404 лишається 404.</p>
+  <div class="cols">
+    <div><p style="font-size:13px;margin:0 0 4px;color:#6b7280">Клієнт бачить:</p>
+      <pre class="term xs">HTTP 500
+{"detail": "Внутрішня помилка сервера"}</pre></div>
+    <div><p style="font-size:13px;margin:0 0 4px;color:#6b7280">У лозі (для нас):</p>
+      <pre class="term xs"><span class="r">ERROR</span> | tasks_api | Помилка під час GET /api/...
+Traceback (most recent call last):
+  File "main.py", line ..., in ...
+ZeroDivisionError: division by zero</pre></div>
+  </div>
+  <div class="cols">
+    <div class="card" style="padding:8px 14px"><h2><code>try/except</code> у функції</h2><p style="font-size:14px">коли знаємо, що може зламатися, і хочемо зрозуміле повідомлення чи інший код (404, 409)</p></div>
+    <div class="card" style="padding:8px 14px"><h2><code>exception_handler</code></h2><p style="font-size:14px">для всього непередбаченого: усе потрапить у лог, а клієнт не побачить шляхів, SQL чи паролів з traceback</p></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">Логування</div>
+  <h1>Що логувати, а що ні</h1>
+  <div class="cols">
+    <div class="card"><h2 class="ok">Логуємо</h2><ul>
+      <li>запит: метод, шлях, код, час</li>
+      <li>зміни даних: створено, видалено, хто</li>
+      <li>WARNING: дивні, але не фатальні ситуації</li>
+      <li>помилки з traceback</li>
+      <li>старт і зупинку сервісу</li></ul></div>
+    <div class="card"><h2 class="err">Не логуємо</h2><ul>
+      <li>паролі, токени, API-ключі</li>
+      <li>номери карток, паспорти</li>
+      <li>усе тіло запиту «про всяк випадок»</li>
+      <li>кожну ітерацію циклу на рівні INFO</li></ul></div>
+  </div>
+  <div class="note blue"><b>Loguru</b> — бібліотека-замінник <code>logging</code>: <code>logger.add("app.log")</code> і все налаштовано. <b>structlog</b> пише кожен рядок як JSON, щоб машина могла фільтрувати. <b>Grafana Loki, Datadog, CloudWatch</b> — сервіси, що збирають логи з усіх серверів в одне місце з пошуком.</div>
+</section>
+
+<!-- ============================== 5. HTML ============================== -->
+<section class="s sec"><div class="num">06</div><h1>HTML + API</h1><p>показуємо дані користувачу в браузері</p></section>
+
+<section class="s">
+  <div class="k">HTML</div>
+  <h1>Два способи поєднати</h1>
+  <div class="cols">
+    <div class="card"><h2>A. HTML + JavaScript <code>fetch</code></h2>
+      <div class="row" style="gap:8px;margin:8px 0"><div class="box or" style="font-size:13px">index.html<br><small>браузер</small></div><div class="arrow">⇄ JSON ⇄</div><div class="box" style="font-size:13px">/api/tasks</div></div>
+      <ul><li>сторінка завантажується один раз</li><li><code>fetch</code> — вбудована в браузер JS-функція для HTTP-запитів; нею сторінка ходить в API</li><li>так працюють <b>React</b> / <b>Vue</b> — JS-бібліотеки для інтерфейсів</li></ul></div>
+    <div class="card"><h2>B. Шаблон Jinja2 на сервері</h2>
+      <div class="row" style="gap:8px;margin:8px 0"><div class="box or" style="font-size:13px">браузер</div><div class="arrow">⇄ HTML ⇄</div><div class="box" style="font-size:13px">/tasks-page<br><small>tasks.html</small></div></div>
+      <ul><li><b>Jinja2</b> — шаблонізатор: HTML із «дірками», які сервер заповнює даними</li><li>форма → перезавантаження сторінки</li><li>без JavaScript взагалі</li></ul></div>
+  </div>
+  <div class="note blue">Новіше, посередині: <b>HTMX</b> — маленька бібліотека (один <code>&lt;script&gt;</code>). Атрибути на кшталт <code>hx-post="/tasks"</code> прямо в HTML надсилають запит і оновлюють частину сторінки без власного JS.</div>
+</section>
+
+<section class="s">
+  <div class="k">HTML · спосіб A</div>
+  <h1>Віддаємо HTML-сторінку</h1>
+  <pre class="hl xs">from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
+# усі файли з папки static/ доступні за адресою /static/...
+app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
+
+@app.get("/", include_in_schema=False)
+def index():
+    return FileResponse(BASE_DIR / "static" / "index.html")</pre>
+  <pre class="html xs">&lt;link rel="stylesheet" href="/static/style.css"&gt;
+
+&lt;form id="add-form"&gt;
+  &lt;input id="title" placeholder="Нове завдання" required&gt;
+  &lt;button&gt;Додати&lt;/button&gt;
+&lt;/form&gt;
+&lt;ul id="list"&gt;&lt;/ul&gt;          <span class="cm">&lt;!-- сюди JS додасть завдання --&gt;</span></pre>
+  <div class="note"><code>mount</code> — підключити цілу папку файлів (CSS, картинки, JS) під префіксом <code>/static</code>. <code>FileResponse</code> — віддати один файл як є. <code>include_in_schema=False</code> — не показувати в <code>/docs</code>.</div>
+</section>
+
+<section class="s">
+  <div class="k">HTML · спосіб A</div>
+  <h1>fetch: GET і малюємо список</h1>
+  <pre class="html xs" style="font-size:11.5px">const API = "/api/tasks";
+
+async function loadTasks() {
+  const response = await fetch(API);              <span class="cm">// GET за замовчуванням</span>
+  const tasks = await response.json();            <span class="cm">// JSON → масив об'єктів</span>
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  for (const task of tasks) {
+    const li = document.createElement("li");
+    li.className = task.done ? "done" : "";
+    li.innerHTML = `&lt;input type="checkbox" ${task.done ? "checked" : ""}&gt;
+                    &lt;span&gt;&lt;/span&gt; &lt;button class="del"&gt;✕&lt;/button&gt;`;
+    li.querySelector("span").textContent = task.title;   <span class="cm">// textContent: без HTML-ін'єкцій</span>
+    li.querySelector("input").onchange = (e) =&gt; toggleTask(task.id, e.target.checked);
+    li.querySelector(".del").onclick = () =&gt; deleteTask(task.id);
+    list.appendChild(li);
+  }
+}
+loadTasks();</pre>
+  <div class="note" style="padding:7px 14px;font-size:14px"><code>await</code> — чекаємо відповідь, не блокуючи сторінку. <code>getElementById</code> — знайти елемент за <code>id</code>, <code>createElement</code> + <code>appendChild</code> — додати новий.</div>
+</section>
+
+<section class="s">
+  <div class="k">HTML · спосіб A</div>
+  <h1>fetch: POST, PATCH, DELETE</h1>
+  <pre class="html xs" style="font-size:11.5px">document.getElementById("add-form").onsubmit = async (event) =&gt; {
+  event.preventDefault();                          <span class="cm">// не перезавантажувати сторінку</span>
+  const response = await fetch(API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title: document.getElementById("title").value }),
+  });
+  if (!response.ok) { alert("Помилка " + response.status); return; }   <span class="cm">// 422, 500…</span>
+  loadTasks();
+};
+
+async function toggleTask(id, done) {
+  await fetch(`${API}/${id}`, { method: "PATCH",
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify({ done }) });
+  loadTasks();
+}
+async function deleteTask(id) {
+  await fetch(`${API}/${id}`, { method: "DELETE" });
+  loadTasks();
+}</pre>
+  <div class="note" style="padding:7px 14px"><code>method</code>, <code>headers</code>, <code>body</code> — ті самі частини HTTP-запиту, що й у Swagger.</div>
+</section>
+
+<section class="s">
+  <div class="k">HTML · спосіб A</div>
+  <h1>Результат: http://127.0.0.1:8000/</h1>
+  <div class="cols" style="grid-template-columns: 1.1fr 1fr; align-items:center">
+    <img class="shot" src="../images/api_06_html_fetch.jpg" style="width:100%">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <pre class="term xs">GET / -> 200
+GET /static/style.css -> 200
+GET /api/tasks -> 200
+POST /api/tasks -> 201
+GET /api/tasks -> 200</pre>
+      <div class="note" style="font-size:14px">Сторінка — один запит, далі лише JSON. Перевірити в браузері: <b>F12 → Network</b> — інструменти розробника показують кожен запит, його код і відповідь.</div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">HTML · спосіб A</div>
+  <h1>CORS: коли HTML і API на різних адресах</h1>
+  <div class="row">
+    <div class="box or">Live Server<br><small>127.0.0.1:<b>5500</b>/index.html</small></div>
+    <div class="arrow">→ fetch →</div>
+    <div class="box">FastAPI<br><small>127.0.0.1:<b>8000</b>/api/tasks</small></div>
+  </div>
+  <pre class="term xs"><span class="r">Access to fetch at 'http://127.0.0.1:8000/api/tasks' from origin 'http://127.0.0.1:5500'
+has been blocked by CORS policy</span></pre>
+  <pre class="hl xs">from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:5500", "http://localhost:5500"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)</pre>
+  <div class="note" style="font-size:14px;padding:7px 14px"><b>CORS</b> (Cross-Origin Resource Sharing): браузер блокує запити на інший <b>origin</b> (протокол + домен + порт), якщо сервер їх не дозволив. <b>Live Server</b> — розширення VS Code, що відкриває HTML на порту 5500. Коли HTML віддає сам FastAPI, CORS не потрібен.</div>
+</section>
+
+<section class="s">
+  <div class="k">HTML · спосіб B</div>
+  <h1>Шаблони Jinja2</h1>
+  <div class="cols">
+    <pre class="hl xs">from fastapi.templating import Jinja2Templates
+
+templates = Jinja2Templates(
+    directory=BASE_DIR / "templates")
+
+@app.get("/tasks-page", include_in_schema=False)
+def tasks_page(request: Request):
+    return templates.TemplateResponse(
+        request, "tasks.html",
+        {"tasks": list(tasks.values())},
+    )</pre>
+    <pre class="html xs">&lt;h1&gt;Завдання ({{ tasks | length }})&lt;/h1&gt;
+
+&lt;ul&gt;
+  {% for task in tasks %}
+    &lt;li class="{{ 'done' if task.done }}"&gt;
+      &lt;span&gt;{{ task.title }}&lt;/span&gt;
+      {% if task.done %}✔{% endif %}
+    &lt;/li&gt;
+  {% else %}
+    &lt;li&gt;Поки порожньо&lt;/li&gt;
+  {% endfor %}
+&lt;/ul&gt;</pre>
+  </div>
+  <table>
+    <tr><td style="width:210px"><code>TemplateResponse</code></td><td>бере файл із <code>templates/</code>, підставляє словник даних, повертає HTML</td></tr>
+    <tr><td><code>{{ змінна }}</code></td><td>вставити значення (HTML автоматично екранується)</td></tr>
+    <tr><td><code>{% for %}</code>, <code>{% if %}</code></td><td>цикли й умови, майже як у Python</td></tr>
+    <tr><td><code>| length</code></td><td>фільтр: довжина списку</td></tr>
+  </table>
+</section>
+
+<section class="s">
+  <div class="k">HTML · спосіб B</div>
+  <h1>Форма без JavaScript</h1>
+  <div class="cols" style="grid-template-columns: 1.15fr 1fr">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <pre class="html xs">&lt;form method="post" action="/tasks-page"&gt;
+  &lt;input name="title" required&gt;
+  &lt;button&gt;Додати&lt;/button&gt;
+&lt;/form&gt;</pre>
+      <pre class="hl xs">from fastapi import Form
+from fastapi.responses import RedirectResponse
+
+@app.post("/tasks-page", include_in_schema=False)
+def tasks_page_add(title: str = Form(min_length=1)):
+    create_task(TaskIn(title=title))
+    return RedirectResponse("/tasks-page", status_code=303)</pre>
+    </div>
+    <img class="shot" src="../images/api_07_html_jinja.jpg" style="width:100%">
+  </div>
+  <div class="note"><code>Form()</code> — дані з HTML-форми (не JSON): <code>name="title"</code> у формі = аргумент <code>title</code>. <b>303</b>: після POST браузер сам відкриває сторінку через GET, і F5 не створить дубль.</div>
+</section>
+
+<section class="s">
+  <div class="k">HTML</div>
+  <h1>Що обрати</h1>
+  <table>
+    <tr><th></th><th>A. fetch + JSON API</th><th>B. Jinja2</th></tr>
+    <tr><td><b>Хто будує HTML</b></td><td>браузер (JavaScript)</td><td>сервер (Python)</td></tr>
+    <tr><td><b>Оновлення</b></td><td>без перезавантаження сторінки</td><td>кожна дія — нова сторінка</td></tr>
+    <tr><td><b>Ті самі дані для мобільного застосунку</b></td><td>так, API вже є</td><td>треба окремо робити API</td></tr>
+    <tr><td><b>Потрібно знати</b></td><td>HTML + JS</td><td>HTML + трохи Jinja</td></tr>
+    <tr><td><b>Підходить для</b></td><td>інтерактивні застосунки, SPA (односторінкові: Gmail, Trello)</td><td>адмінки, звіти, прості сайти</td></tr>
+  </table>
+  <div class="note">У нашому <code>main.py</code> працюють обидва: <code>/</code> — спосіб A, <code>/tasks-page</code> — спосіб B, і вони бачать ті самі завдання.</div>
+</section>
+
+<!-- ============================== Підсумок ============================== -->
+<section class="s">
+  <h1>Шпаргалка</h1>
+  <div class="cols">
+    <pre class="hl xs">app = FastAPI(title="...")
+
+@app.get("/api/items")                   # ?q=... → q
+@app.get("/api/items/{item_id}")
+@app.post("/api/items", status_code=201)  # тіло → модель
+@app.put("/api/items/{item_id}")
+@app.patch("/api/items/{item_id}")
+@app.delete("/api/items/{item_id}", status_code=204)
+
+class ItemIn(BaseModel):
+    name: str = Field(min_length=1)
+
+raise HTTPException(status_code=404, detail="...")
+
+engine = create_engine(URL, pool_size=5)  # пул, один раз
+def get_db():
+    with engine.connect() as conn: yield conn
+def ep(db: Connection = Depends(get_db)): ...</pre>
+    <pre class="hl xs">logging.basicConfig(level=logging.INFO,
+    format=LOG_FORMAT, handlers=[...])
+log = logging.getLogger("my_api")
+log.info("Створено %s", item_id)
+log.exception("Щось зламалося")   # у except
+
+async def ep(): await client.get(url)  # async-бібл.
+
+app.mount("/static", StaticFiles(directory="static"),
+          name="static")
+templates = Jinja2Templates(directory="templates")
+
+# JS
+await fetch("/api/items", {method: "POST",
+  headers: {"Content-Type": "application/json"},
+  body: JSON.stringify(data)})</pre>
+  </div>
+  <pre class="term xs">fastapi dev main.py     <span class="g">→ /docs · /redoc · /openapi.json</span></pre>
+</section>
+
+<section class="s">
+  <h1>Домашнє завдання: на вибір</h1>
+  <div class="cols">
+    <div class="card hw"><h2>Варіант 1. API «Бібліотека»</h2>
+      <p style="margin-bottom:4px">Книжки <code>(id, title, author, year, available)</code>:</p>
+      <ul>
+        <li><span class="m GET">GET</span> <code>/api/books</code>, фільтри <code>?author=</code>, <code>?available=</code></li>
+        <li><span class="m POST">POST</span> <code>/api/books</code>: рік 1450…поточний, інакше 422</li>
+        <li><span class="m PATCH">PATCH</span> <code>/api/books/{id}/borrow</code>: 409, якщо вже взяли</li>
+        <li><span class="m DELETE">DELETE</span> <code>/api/books/{id}</code>, 404 для неіснуючої</li>
+        <li>сторінка <code>index.html</code> з кнопкою «Взяти» через <code>fetch</code></li>
+      </ul></div>
+    <div class="card hw"><h2>Варіант 2. Свій Streamlit-проєкт → FastAPI</h2>
+      <p style="margin-bottom:4px">Беремо минулу домашку і продовжуємо її:</p>
+      <ul>
+        <li>дані — у <b>SQLite</b> (лекція про бази даних)</li>
+        <li>кожна дія інтерфейсу → ендпоінт: читати, додати, змінити, видалити</li>
+        <li>моделі Pydantic для вхідних даних</li>
+        <li>інтерфейс: Streamlit лишається і звертається до API через <code>requests</code>/<code>httpx</code>, <i>або</i> HTML-сторінка з <code>fetch</code></li>
+      </ul>
+      <pre class="hl xs" style="box-shadow:none;background:#f6f5f1;margin-top:6px"># Streamlit бере дані з API, а не з файла:
+rows = requests.get(API_URL + "/api/items").json()
+st.dataframe(rows)</pre></div>
+  </div>
+  <div class="note"><b>Обов'язково в обох:</b> усі методи CRUD, коди 201 / 404 / 422, логування у файл (дії — INFO, 404 — WARNING, помилки — <code>log.exception</code>), перевірка в <code>/docs</code>.</div>
+</section>
+
+<script>
+const RE = /(#[^\n]*)|("[^"\n]*"|'[^'\n]*')|(@[\w.]+)|\b(from|import|def|return|if|not|in|is|class|None|True|False|raise|global|async|await|for|try|except)\b/g;
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+document.querySelectorAll("pre.hl").forEach(pre => {
+  const src = pre.textContent; let out = "", last = 0, m;
+  RE.lastIndex = 0;
+  while ((m = RE.exec(src))) {
+    out += esc(src.slice(last, m.index));
+    const cls = m[1] ? "cm" : m[2] ? "st" : m[3] ? "dc" : "kw";
+    out += `<span class="${cls}">${esc(m[0])}</span>`; last = RE.lastIndex;
+  }
+  pre.innerHTML = out + esc(src.slice(last));
+});
+document.querySelectorAll("section.s").forEach((s, i) => {
+  if (i === 0) return;
+  const n = document.createElement("div"); n.className = "n"; n.textContent = i + 1; s.appendChild(n);
+});
+</script>
+</body></html>

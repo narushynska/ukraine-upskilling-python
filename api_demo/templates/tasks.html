@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>Завдання (Jinja2)</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>Завдання ({{ tasks | length }})</h1>
+
+  <form method="post" action="/tasks-page">
+    <input name="title" placeholder="Нове завдання" required>
+    <button>Додати</button>
+  </form>
+
+  <ul>
+    {% for task in tasks %}
+      <li class="{{ 'done' if task.done }}">
+        <span>{{ task.title }}</span>
+        {% if task.done %}✔{% endif %}
+      </li>
+    {% else %}
+      <li>Поки порожньо</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

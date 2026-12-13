@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>Бібліотека</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 40px auto; }
+    td, th { padding: 6px 12px; border-bottom: 1px solid #ddd; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Бібліотека</h1>
+  <table>
+    <thead><tr><th>Назва</th><th>Автор</th><th>Рік</th><th></th></tr></thead>
+    <tbody id="books"></tbody>
+  </table>
+
+  <script>
+    // 1. Взяти список книжок з API і показати в таблиці
+    async function loadBooks() {
+      const response = await fetch("/api/books");
+      const books = await response.json();
+      let html = "";
+      for (const book of books) {
+        const action = book.available
+          ? `<button onclick="borrow(${book.id})">Взяти</button>`
+          : "видана";
+        html += `<tr><td>${book.title}</td><td>${book.author}</td><td>${book.year}</td><td>${action}</td></tr>`;
+      }
+      document.getElementById("books").innerHTML = html;
+    }
+
+    // 2. Кнопка «Взяти»: PATCH-запит, потім оновити таблицю
+    async function borrow(id) {
+      await fetch(`/api/books/${id}/borrow`, { method: "PATCH" });
+      loadBooks();
+    }
+
+    loadBooks();
+  </script>
+</body>
+</html>
