@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>Що далі після курсу</title>
+<style>
+@page { size: 960px 540px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", "Noto Sans", sans-serif; color: #1c2333; }
+.s { width: 960px; height: 540px; background: #f8f7f3; padding: 40px 56px 36px; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; gap: 16px; }
+.s .n { position: absolute; right: 30px; bottom: 16px; font-size: 11px; color: #9aa0aa; }
+.k { font-size: 11.5px; letter-spacing: 1.4px; text-transform: uppercase; color: #2f5fd0; font-weight: 700; margin-bottom: -10px; }
+h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.3px; }
+h2 { font-size: 17px; font-weight: 600; }
+p, li { font-size: 17px; line-height: 1.5; }
+ul, ol { padding-left: 22px; } li { margin: 3px 0; }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: .86em; background: #eceae4; padding: 1px 6px; border-radius: 4px; }
+pre { font-family: "Cascadia Mono", Consolas, monospace; font-size: 14.5px; line-height: 1.55; background: #fff; border-left: 4px solid #2f5fd0; border-radius: 8px; padding: 14px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.06); white-space: pre; }
+pre.sm { font-size: 13px; line-height: 1.5; padding: 12px 18px; }
+pre.xs { font-size: 12px; line-height: 1.45; padding: 10px 16px; }
+pre.term { background: #14213d; color: #dfe6f3; border-left-color: #f5b800; }
+.y { color: #f5b800; } .g { color: #8fa1bf; } .gr { color: #8ce99a; }
+.kw { color: #1a7f37; font-weight: 700; } .st { color: #a3360d; } .cm { color: #5b8fa8; font-style: italic; }
+.note { background: #fff4d6; border-left: 4px solid #f5b800; border-radius: 6px; padding: 10px 16px; font-size: 15.5px; line-height: 1.45; }
+.note.red { background: #fde8e8; border-left-color: #d14343; }
+.note.blue { background: #e7eefc; border-left-color: #2f5fd0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+th { text-align: left; font-size: 11.5px; letter-spacing: .8px; text-transform: uppercase; color: #6b7280; padding: 8px 14px; background: #f1efe9; }
+td { padding: 7px 14px; border-top: 1px solid #eeece6; vertical-align: top; }
+.row { display: flex; gap: 14px; align-items: center; }
+.box { border: 1.5px solid #2f5fd0; border-radius: 8px; padding: 9px 14px; background: #fff; font-size: 15px; text-align: center; line-height: 1.35; }
+.box small { color: #6b7280; font-size: 12px; }
+.box.y2 { border-color: #f5b800; } .box.gr2 { border-color: #1a7f37; } .box.or { border-color: #e8590c; }
+.arrow { color: #2f5fd0; font-size: 16px; white-space: nowrap; }
+.cols { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; align-items: start; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.cols4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; }
+.card { background: #fff; border-radius: 8px; padding: 13px 17px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.card h2 { margin-bottom: 5px; } .card p, .card li { font-size: 14.5px; line-height: 1.45; }
+.card.top { border-top: 4px solid #2f5fd0; } .card.top.y2 { border-top-color: #f5b800; } .card.top.gr2 { border-top-color: #1a7f37; } .card.top.or { border-top-color: #e8590c; }
+.title { background: #14213d; color: #fff; justify-content: center; }
+.title .bar { width: 76px; height: 5px; background: #f5b800; border-radius: 3px; }
+.title h1 { font-size: 46px; line-height: 1.15; }
+.title p { color: #a9b4c8; font-size: 19px; }
+.sec { background: #14213d; color: #fff; justify-content: center; }
+.sec .num { font-size: 15px; color: #f5b800; font-weight: 700; letter-spacing: 1.5px; }
+.sec h1 { font-size: 40px; } .sec p { color: #a9b4c8; font-size: 18px; }
+.sec .n { color: #56627a; }
+.agenda { counter-reset: a; list-style: none; padding: 0; display: grid; gap: 8px; }
+.agenda li { counter-increment: a; font-size: 18px; background: #fff; border-radius: 8px; padding: 8px 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.agenda li::before { content: counter(a); display: inline-block; width: 28px; color: #f5b800; font-weight: 800; }
+.agenda li span { color: #6b7280; font-size: 15px; }
+.muted { color: #6b7280; font-size: 14px; }
+table.tight { font-size: 14px; } table.tight td { padding: 5px 12px; }
+/* 4 рівні */
+.lv { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: end; height: 330px; border-left: 2px solid #1c2333; border-bottom: 2px solid #1c2333; padding: 0 12px 0 14px; position: relative; }
+.lv .c { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
+.lv .t { font-size: 12px; color: #2f5fd0; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+.lv .h { font-size: 19px; font-weight: 700; line-height: 1.2; }
+.lv .d { font-size: 13.5px; color: #4b5563; line-height: 1.35; }
+.lv .b { background: #2f5fd0; border-radius: 6px 6px 0 0; }
+.axis { display: flex; justify-content: space-between; font-size: 13px; color: #6b7280; margin-top: -8px; }
+.cycle { display: flex; align-items: center; gap: 10px; justify-content: center; }
+.cycle .box { min-width: 150px; }
+
+/* ---- режим показу в браузері: один слайд на весь екран ---- */
+@media screen {
+  html, body { height: 100%; overflow: hidden; background: #0b1120; }
+  section.s { position: absolute; left: 50%; top: 50%; display: none; transform-origin: center center; }
+  section.s.active { display: flex; }
+  .hud { position: fixed; left: 14px; bottom: 10px; font: 12px "Segoe UI", sans-serif; color: #56627a; user-select: none; }
+}
+@media print {
+  section.s { position: relative !important; left: auto !important; top: auto !important; transform: none !important; display: flex !important; }
+  .hud { display: none; }
+}
+
+.cycle6 { display: grid; grid-template-columns: 1fr 30px 1fr 30px 1fr; gap: 8px 4px; align-items: center; }
+.cycle6 .arrow { text-align: center; font-size: 20px; }
+.cycle6 .arrow:nth-child(6) { grid-column: 5; }
+.cycle6 .box { font-size: 14.5px; }
+.cycle6 .arrow.up { grid-column: 1; grid-row: 2; }
+table.mini { font-size: 14px; margin-top: 8px; box-shadow: none; border: 1px solid #eeece6; }
+table.mini td, table.mini th { padding: 4px 10px; }
+.split { display: flex; height: 44px; border-radius: 8px; overflow: hidden; font-size: 15px; font-weight: 600; color: #fff; }
+.split .tr { flex: 8; background: #2f5fd0; display: flex; align-items: center; padding-left: 16px; }
+.split .te { flex: 2; background: #e8590c; display: flex; align-items: center; justify-content: center; }
+.formula { font-size: 24px; background: #fff; border-radius: 8px; padding: 10px 18px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+ul.dos li, ul.donts li { font-size: 16.5px; margin: 6px 0; }
+.cols4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; }
+
+.nest .n1 { border: 2px solid #2f5fd0; border-radius: 50%; padding: 26px 18px 18px; text-align: center; font-weight: 700; font-size: 15px; background: #fff; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; }
+.nest .n2 { border: 2px solid #f5b800; border-radius: 50%; padding: 22px 14px 14px; margin-top: 10px; width: 78%; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; background: #fffaf0; }
+.nest .n3 { border: 2px solid #e8590c; border-radius: 50%; padding: 26px 10px 10px; margin-top: 10px; width: 74%; aspect-ratio: 1; background: #fff3ec; }
+.nest small { display: block; font-weight: 400; color: #6b7280; font-size: 12.5px; }
+table.data { font-size: 14px; } table.data td, table.data th { padding: 5px 10px; }
+table.data th.xh { color: #2f5fd0; } table.data th.yh { color: #e8590c; } table.data td.yc { color: #e8590c; font-weight: 700; }
+table.tight td { padding: 6px 12px; font-size: 14px; }
+.timeline { display: grid; grid-template-columns: 1fr 120px 1fr; border-radius: 8px; overflow: hidden; font-size: 15px; text-align: center; }
+.timeline > div { padding: 12px 14px; line-height: 1.4; } .timeline small { color: inherit; opacity: .85; font-size: 13px; }
+.tl-past { background: #2f5fd0; color: #fff; } .tl-now { background: #14213d; color: #f5b800; font-weight: 800; font-size: 20px; } .tl-fut { background: #e8590c; color: #fff; }
+.rl { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.rl-arrows { display: flex; justify-content: space-between; padding: 0 10px; } .rl-arrows .arrow { font-size: 14px; }
+.split .va { flex: 2; background: #f5b800; color: #1c2333; display: flex; align-items: center; justify-content: center; font-size: 13.5px; }
+.split .te { font-size: 13.5px; }
+table.cmx { font-size: 14px; text-align: center; } table.cmx th { text-transform: none; letter-spacing: 0; font-size: 12.5px; text-align: center; }
+table.cmx td { font-weight: 700; font-size: 16px; padding: 14px 8px; }
+ol { padding-left: 22px; }
+.role { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; }
+.role .card p + p { margin-top: 5px; }
+.role ul { padding-left: 18px; }
+.pipe { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr; align-items: stretch; gap: 4px; }
+.pipe .arrow { align-self: center; text-align: center; }
+.steps { display: grid; gap: 9px; } .steps .card { display: grid; grid-template-columns: 34px 190px 1fr; align-items: center; padding: 10px 18px; }
+.steps b.i { color: #f5b800; font-size: 20px; } .steps h2 { margin: 0; }
+a { color: #2f5fd0; text-decoration: none; }
+</style></head><body>
+
+<section class="s title">
+<div class="bar"></div><h1>Що далі<br>після курсу</h1><p>Напрямки, план розвитку, перша робота і права на код</p></section>
+
+<section class="s ">
+<h1>План</h1><ol class="agenda">
+<li>Що ви вже вмієте <span>— і де це використовують у роботі</span></li>
+<li>Напрямки <span>— аналітика, бекенд, фулстек, ML, AI-розробка, суміжні ролі</span></li>
+<li>План розвитку <span>— спільна база, портфоліо, навчальні ресурси, перші замовлення</span></li>
+<li>Права на код <span>— кому належить код, NDA, договір, код від AI</span></li></ol>
+<div class="n">2</div></section>
+
+<section class="s sec">
+<div class="num">01</div><h1>Що ви вже вмієте</h1><p>навички курсу в реальній роботі</p>
+<div class="n">3</div></section>
+
+<section class="s ">
+<div class="k">Підсумок курсу</div>
+<h1>Від теми курсу до робочої задачі</h1>
+<table class="tight"><tr><th>Тема</th><th>Що ви вмієте</th><th>Де це потрібно</th></tr>
+<tr><td><b>Python</b></td><td>писати програму з функцій, працювати з файлами</td><td>у всіх напрямках нижче</td></tr>
+<tr><td><b>pandas</b></td><td>чистити таблиці, працювати з датами, групувати</td><td>звіти, аналітика, підготовка даних для ML</td></tr>
+<tr><td><b>SQL і SQLite</b></td><td>створювати таблиці, читати й змінювати записи</td><td>майже кожен застосунок зберігає дані в базі</td></tr>
+<tr><td><b>Дебагінг і логи</b></td><td>читати traceback, зупиняти код, шукати причину</td><td>щоденна робота розробника</td></tr>
+<tr><td><b>FastAPI</b></td><td>робити API: адреси, за якими програми обмінюються даними</td><td>бекенд сайтів і мобільних застосунків</td></tr>
+<tr><td><b>Streamlit</b></td><td>робити вебсторінку з графіками й формами на Python</td><td>дашборди, внутрішні інструменти, демо</td></tr>
+<tr><td><b>scikit-learn</b></td><td>навчити просту модель і оцінити її метрикою</td><td>прогнози, класифікація</td></tr>
+<tr><td><b>AI-асистенти</b></td><td>ставити задачу, давати контекст, перевіряти відповідь</td><td>прискорення роботи в усіх ролях</td></tr></table>
+<div class="n">4</div></section>
+
+<section class="s ">
+<div class="k">Фінальний проєкт</div>
+<h1>Один проєкт — п’ять професій</h1>
+<p>Ви самостійно пройшли шлях, який у компанії зазвичай ділять між кількома людьми.</p>
+<div class="pipe">
+<div class="card top"><h2>Дані</h2><p>CSV з Kaggle, чистка в pandas</p></div><div class="arrow">→</div>
+<div class="card top y2"><h2>База</h2><p>таблиці SQLite, запити SQL</p></div><div class="arrow">→</div>
+<div class="card top gr2"><h2>Аналітика</h2><p>питання до даних, графіки, висновки</p></div><div class="arrow">→</div>
+<div class="card top or"><h2>API</h2><p>FastAPI, перевірка вводу, логи</p></div><div class="arrow">→</div>
+<div class="card top"><h2>Інтерфейс</h2><p>Streamlit або HTML-сторінка</p></div>
+</div>
+<div class="pipe" style="font-size:14.5px;text-align:center;font-weight:600;color:#2f5fd0">
+<div>інженер даних</div><div></div><div>бекенд, інженер даних</div><div></div><div>аналітик даних</div><div></div><div>бекенд-розробник</div><div></div><div>фронтенд, фулстек</div></div>
+<div class="note blue"><b>Підказка для вибору:</b> згадайте, який етап було найцікавіше робити і до якого хотілося повертатися. Модель у проєкті (бонусна частина) — це вже робота ML-інженера.</div>
+<div class="n">5</div></section>
+
+<section class="s sec">
+<div class="num">02</div><h1>Напрямки</h1><p>чим займаються, що вчити, який проєкт зробити</p>
+<div class="n">6</div></section>
+
+<section class="s ">
+<div class="k">Порівняння</div>
+<h1>Карта напрямків</h1>
+<table class="tight"><tr><th>Напрямок</th><th>Головне питання</th><th>Результат роботи</th><th>Вчити першим</th></tr>
+<tr><td><b>Аналітик даних</b></td><td>Що відбувається і чому?</td><td>звіт, дашборд, рекомендація</td><td>SQL поглиблено, Power BI або Tableau</td></tr>
+<tr><td><b>Бекенд</b></td><td>Як це працює всередині?</td><td>API, база, логіка застосунку</td><td>PostgreSQL, тести, Docker</td></tr>
+<tr><td><b>Фулстек</b></td><td>Як зробити продукт цілком?</td><td>готовий вебзастосунок</td><td>JavaScript, React</td></tr>
+<tr><td><b>Data Science / ML</b></td><td>Що станеться далі?</td><td>модель і оцінка її якості</td><td>статистика, scikit-learn поглиблено</td></tr>
+<tr><td><b>AI-розробка</b></td><td>Як вбудувати LLM у продукт?</td><td>чат-бот, пошук по документах, агент</td><td>API моделей, RAG</td></tr>
+<tr><td><b>Інженер даних</b></td><td>Як доставити дані вчасно і без помилок?</td><td>автоматичний потік даних</td><td>SQL, Airflow, хмара</td></tr></table>
+<p class="muted">Дашборд — сторінка з ключовими показниками. LLM — велика мовна модель, як Claude чи ChatGPT. Решту термінів пояснено на наступних слайдах.</p>
+<div class="n">7</div></section>
+
+<section class="s ">
+<div class="k">Напрямок 1</div>
+<h1>Аналітик даних</h1>
+<p>Перетворює дані на відповіді для бізнесу. Менше програмування, більше SQL, логіки й спілкування.</p>
+<div class="role">
+<div style="display:grid;gap:12px">
+<div class="card top"><h2>Типова задача</h2><p>Продажі впали. З’ясувати, у яких регіонах і товарах, знайти причину й показати її керівнику на одному графіку.</p></div>
+<div class="card top gr2"><h2>Що вже маєте з курсу</h2><p>pandas, дати, групування, базовий SQL, графіки, висновки до питань фінального проєкту.</p></div>
+</div>
+<div class="card top y2"><h2>Що додати</h2><ul><li><b>SQL поглиблено:</b> JOIN (об’єднання таблиць), віконні функції (розрахунок у межах групи рядків)</li><li><b>Power BI</b> або <b>Tableau</b> — програми для дашбордів без коду</li><li><b>Excel / Google Sheets</b> на впевненому рівні</li><li><b>Статистика:</b> розподіл, кореляція, A/B-тест (порівняння двох версій на різних групах людей)</li></ul></div>
+</div>
+<div class="note"><b>Проєкт для портфоліо:</b> дашборд на відкритих даних із 3–4 висновками. Показуйте рішення, яке з них випливає, а не лише графіки.</div>
+<div class="n">8</div></section>
+
+<section class="s ">
+<div class="k">Напрямок 2</div>
+<h1>Бекенд-розробник</h1>
+<p>Робить серверну частину: те, чого користувач не бачить, але без чого застосунок не працює.</p>
+<div class="role">
+<div style="display:grid;gap:12px">
+<div class="card top"><h2>Типова задача</h2><p>Додати в інтернет-магазин оформлення замовлення: перевірити дані, записати в базу, повернути зрозумілу помилку.</p></div>
+<div class="card top gr2"><h2>Що вже маєте з курсу</h2><p>FastAPI, HTTP-методи, Pydantic, SQLite, логування, обробка помилок.</p></div>
+</div>
+<div class="card top y2"><h2>Що додати</h2><ul><li><b>PostgreSQL</b> — серверна база даних, з якою працює багато користувачів одночасно</li><li><b>Авторизація:</b> вхід користувача і права доступу</li><li><b>pytest</b> — бібліотека для автоматичних тестів</li><li><b>Docker</b> — пакує застосунок з усіма залежностями, щоб він однаково запускався всюди</li><li><b>Django</b> — великий Python-фреймворк для сайтів, часто є у вакансіях</li></ul></div>
+</div>
+<div class="note"><b>Проєкт для портфоліо:</b> розвиньте API «Бібліотека» з ДЗ 8: вхід користувача, PostgreSQL, тести, публічне посилання на /docs.</div>
+<div class="n">9</div></section>
+
+<section class="s ">
+<div class="k">Напрямок 3</div>
+<h1>Фулстек-розробник</h1>
+<p>Поєднує бекенд і фронтенд (те, що користувач бачить у браузері). Вчити доведеться найбільше, зате можна зробити продукт самостійно.</p>
+<div class="role">
+<div style="display:grid;gap:12px">
+<div class="card top"><h2>Типова задача</h2><p>Зробити кабінет клієнта: сторінка з історією замовлень, фільтр, форма, API і таблиці в базі.</p></div>
+<div class="card top gr2"><h2>Що вже маєте з курсу</h2><p>бекенд на FastAPI, HTML-сторінка, запити fetch до API, шаблони Jinja2.</p></div>
+</div>
+<div class="card top y2"><h2>Що додати</h2><ul><li><b>HTML і CSS</b> — структура і вигляд сторінки, зокрема на телефоні</li><li><b>JavaScript</b>, потім <b>TypeScript</b> (JavaScript із перевіркою типів)</li><li><b>React</b> — бібліотека, що збирає інтерфейс із компонентів</li><li><b>Next.js</b> — фреймворк на основі React для цілих сайтів</li></ul></div>
+</div>
+<div class="note"><b>Проєкт для портфоліо:</b> невеликий сервіс для реальної людини: запис до майстра, облік замовлень, каталог. Спершу бекенд, потім інтерфейс.</div>
+<div class="n">10</div></section>
+
+<section class="s ">
+<div class="k">Напрямок 4</div>
+<h1>Data Scientist і ML-інженер</h1>
+<p><b>Data Scientist</b> досліджує дані й будує моделі. <b>ML-інженер</b> робить так, щоб модель стабільно працювала в продукті.</p>
+<div class="role">
+<div style="display:grid;gap:12px">
+<div class="card top"><h2>Типова задача</h2><p>Передбачити, які клієнти підуть наступного місяця, і довести, що модель краща за просте правило.</p></div>
+<div class="card top gr2"><h2>Що вже маєте з курсу</h2><p>підготовка даних, регресія, класифікація, дерева, k-means, метрики, підбір гіперпараметрів.</p></div>
+</div>
+<div class="card top y2"><h2>Що додати</h2><ul><li><b>Математика:</b> статистика, ймовірність, основи лінійної алгебри</li><li><b>Градієнтний бустинг</b> (XGBoost, LightGBM) — ансамбль дерев, сильний на табличних даних</li><li><b>PyTorch</b> — бібліотека для нейронних мереж</li><li><b>MLOps</b> — запуск, версії й моніторинг моделей</li></ul></div>
+</div>
+<div class="note"><b>Проєкт для портфоліо:</b> модель + baseline + чесна оцінка на тестових даних + API, яке повертає прогноз. Опишіть, де модель помиляється.</div>
+<div class="n">11</div></section>
+
+<section class="s ">
+<div class="k">Напрямок 5</div>
+<h1>AI-розробник (LLM-застосунки)</h1>
+<p>Не навчає моделі з нуля, а будує продукти на готових: Claude, GPT, Gemini. Основа — звичайна бекенд-розробка.</p>
+<div class="role">
+<div style="display:grid;gap:12px">
+<div class="card top"><h2>Типова задача</h2><p>Зробити помічника, який відповідає на питання клієнтів за документами компанії і вказує джерело.</p></div>
+<div class="card top gr2"><h2>Що вже маєте з курсу</h2><p>Python, API, робота з контекстом, промпти, розуміння агентів і MCP.</p></div>
+</div>
+<div class="card top y2"><h2>Що додати</h2><ul><li><b>API моделей</b> — виклик LLM зі свого коду, контроль вартості</li><li><b>RAG</b> — спершу знайти потрібні фрагменти документів, потім дати їх моделі разом із питанням</li><li><b>Векторна база</b> — шукає тексти за змістом, а не за точним збігом слів</li><li><b>Оцінювання (evals)</b> — набір питань з еталонами, щоб виміряти якість відповідей</li></ul></div>
+</div>
+<div class="note"><b>Проєкт для портфоліо:</b> помічник за власним набором документів із посиланнями на джерела й таблицею перевірки на 20–30 питаннях.</div>
+<div class="n">12</div></section>
+
+<section class="s ">
+<div class="k">Інші варіанти</div>
+<h1>Суміжні ролі, де Python теж корисний</h1>
+<div class="cols">
+<div class="card top"><h2>Інженер даних (Data Engineer)</h2><p>Будує автоматичні потоки: забрати дані, очистити, покласти у сховище. Додати: SQL, <b>Airflow</b> (запуск задач за розкладом), хмарні сервіси.</p></div>
+<div class="card top y2"><h2>Автоматизація тестування (QA)</h2><p>Пише програми, які перевіряють інші програми. Додати: теорію тестування, <b>pytest</b>, <b>Playwright</b> (керує браузером із коду).</p></div>
+<div class="card top gr2"><h2>DevOps-інженер</h2><p>Відповідає за запуск і стабільність систем. Додати: <b>Linux</b>, Docker, <b>CI/CD</b> (автоматична перевірка й викладання коду).</p></div>
+<div class="card top or"><h2>Бізнес-аналітик, менеджер продукту</h2><p>Визначає, що саме і навіщо робити. Розуміння даних, API і SQL допомагає говорити з командою однією мовою.</p></div></div>
+<div class="note"><b>Ваш попередній досвід — це перевага.</b> Бухгалтерка розуміє фінансові дані, медикиня — медичні, вчителька — освітні продукти. Знання галузі плюс Python вирізняє серед інших новачків.</div>
+<div class="n">13</div></section>
+
+<section class="s ">
+<div class="k">Вибір</div>
+<h1>Як обрати напрямок</h1>
+<table><tr><th>Якщо вам подобається…</th><th>Спробуйте</th><th>Невелика перевірка</th></tr>
+<tr><td>шукати причини, пояснювати цифри</td><td><b>аналітика даних</b></td><td>5 питань до нового датасету лише на SQL</td></tr>
+<tr><td>логіка, порядок, щоб усе працювало</td><td><b>бекенд</b></td><td>вхід користувача у своє API</td></tr>
+<tr><td>бачити результат на екрані</td><td><b>фулстек</b></td><td>зверстати сторінку до свого API</td></tr>
+<tr><td>математика, експерименти</td><td><b>Data Science / ML</b></td><td>навчальне змагання Kaggle Titanic</td></tr>
+<tr><td>нові AI-інструменти</td><td><b>AI-розробка</b></td><td>скрипт, що відповідає за одним документом</td></tr>
+<tr><td>знаходити помилки, увага до деталей</td><td><b>автоматизація тестування</b></td><td>10 тестів pytest до ДЗ 8</td></tr></table>
+<div class="note blue">Оберіть <b>один</b> напрямок і доведіть до кінця один проєкт. Перейти в інший можна й пізніше: Python, SQL і Git потрібні всюди.</div>
+<div class="n">14</div></section>
+
+<section class="s sec">
+<div class="num">03</div><h1>План розвитку</h1><p>від курсу до першої роботи</p>
+<div class="n">15</div></section>
+
+<section class="s ">
+<div class="k">Порядок дій</div>
+<h1>П’ять кроків після курсу</h1>
+<div class="steps">
+<div class="card"><b class="i">1</b><h2>Закріпити базу</h2><p>Завершити фінальний проєкт і вміти пояснити кожен рядок без підказок AI.</p></div>
+<div class="card"><b class="i">2</b><h2>Обрати напрямок</h2><p>Прочитати 10–15 вакансій рівня Trainee / Junior і виписати вимоги, які повторюються.</p></div>
+<div class="card"><b class="i">3</b><h2>Закрити прогалини</h2><p>Вчити саме повторювані вимоги, по одній темі, одразу застосовуючи в проєкті.</p></div>
+<div class="card"><b class="i">4</b><h2>Зібрати портфоліо</h2><p>2–3 завершені проєкти на GitHub, хоча б один доступний за посиланням.</p></div>
+<div class="card"><b class="i">5</b><h2>Подаватися</h2><p>Не чекати, поки збігаються всі вимоги. Після кожної співбесіди записувати питання, на які не було відповіді.</p></div></div>
+<p class="muted">Trainee — стажер, Junior — початковий рівень спеціаліста.</p>
+<div class="n">16</div></section>
+
+<section class="s ">
+<div class="k">Спільна база</div>
+<h1>Що потрібно в кожному напрямку</h1>
+<div class="cols3">
+<div class="card top"><h2>Git і GitHub</h2><p><b>Git</b> зберігає історію змін коду, <b>GitHub</b> — сайт, де цей код лежить і де над ним працює команда. Мінімум: commit, push, branch, pull request.</p></div>
+<div class="card top y2"><h2>SQL</h2><p>Мова запитів до баз даних. Часто є на співбесідах і в аналітиків, і в розробників. Мінімум: JOIN, GROUP BY, підзапити.</p></div>
+<div class="card top gr2"><h2>Тести</h2><p>Код, який перевіряє ваш код. Тести показують, що зміна не зламала те, що вже працювало.</p></div>
+<div class="card top or"><h2>Термінал і оточення</h2><p>Запуск програм командами, <b>venv</b> (окремі бібліотеки для кожного проєкту), requirements.txt.</p></div>
+<div class="card top"><h2>Англійська</h2><p>Документація, повідомлення про помилки, вакансії, листування із замовником. Почніть із читання документації.</p></div>
+<div class="card top y2"><h2>Пояснювати рішення</h2><p>Чому саме так, які були варіанти, що не спрацювало. Саме це перевіряють на технічній співбесіді.</p></div></div>
+<div class="n">17</div></section>
+
+<section class="s ">
+<div class="k">Портфоліо</div>
+<h1>Фінальний проєкт → перша робота в портфоліо</h1>
+<div class="cols">
+<div class="card top gr2"><h2>Що має бути</h2><ul>
+<li><b>README:</b> яку проблему вирішує, скриншот, як запустити</li>
+<li><b>Посилання на живу версію:</b> Streamlit Community Cloud або інший хостинг</li>
+<li><b>Історія комітів</b>, з якої видно хід роботи</li>
+<li><b>Висновки:</b> що дізналися з даних, що зробили б інакше</li>
+<li><b>Джерело даних</b> і його ліцензія</li></ul></div>
+<div class="card top or"><h2>Що псує враження</h2><ul>
+<li>паролі й ключі API в коді: їх місце у файлі <code>.env</code>, доданому в <code>.gitignore</code></li>
+<li>проєкт не запускається за інструкцією</li>
+<li>десять однакових навчальних проєктів замість двох завершених</li>
+<li>код від AI, який авторка не може пояснити</li>
+<li>дані реальних людей чи клієнтів</li></ul></div></div>
+<div class="note"><b>Як описати в резюме:</b> «Застосунок для аналізу [чого]: очистила [N] рядків у pandas, зберегла в SQLite, зробила API на FastAPI і сторінку на Streamlit». Дія, інструмент, результат.</div>
+<div class="n">18</div></section>
+
+<section class="s ">
+<div class="k">Навчання</div>
+<h1>Де вчитися далі безкоштовно</h1>
+<table class="tight"><tr><th>Напрямок</th><th>Ресурс</th><th>Що там</th></tr>
+<tr><td><b>Усі</b></td><td><a href="https://roadmap.sh">roadmap.sh</a></td><td>карти тем для кожної ролі: зручно перевіряти прогалини</td></tr>
+<tr><td><b>Усі</b></td><td><a href="https://learngitbranching.js.org">learngitbranching.js.org</a></td><td>інтерактивний тренажер Git, є українська</td></tr>
+<tr><td><b>Аналітика</b></td><td><a href="https://sqlbolt.com">sqlbolt.com</a></td><td>короткі уроки SQL із вправами в браузері</td></tr>
+<tr><td><b>Аналітика, ML</b></td><td><a href="https://www.kaggle.com/learn">kaggle.com/learn</a></td><td>практичні міні-курси: pandas, SQL, візуалізація, ML</td></tr>
+<tr><td><b>Бекенд</b></td><td><a href="https://fastapi.tiangolo.com/tutorial/">fastapi.tiangolo.com/tutorial</a></td><td>офіційний підручник FastAPI</td></tr>
+<tr><td><b>Фулстек</b></td><td><a href="https://fullstackopen.com/en/">fullstackopen.com</a></td><td>курс Гельсінського університету: React, Node.js, бази</td></tr>
+<tr><td><b>ML</b></td><td><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn.org, User Guide</a></td><td>як працює кожна модель, з прикладами</td></tr>
+<tr><td><b>AI-розробка</b></td><td><a href="https://huggingface.co/learn">huggingface.co/learn</a></td><td>курси про мовні моделі й агентів</td></tr></table>
+<div class="note blue"><b>AI як викладач:</b> просіть пояснити, поставити запитання чи перевірити ваш розв’язок. Спершу пробуйте самі: готова відповідь не замінює практики.</div>
+<div class="n">19</div></section>
+
+<section class="s ">
+<div class="k">Перша робота</div>
+<h1>Найм і фриланс</h1>
+<div class="cols">
+<div class="card top"><h2>Найм: Trainee / Junior</h2><ul>
+<li><b>Де шукати:</b> LinkedIn, Djinni, DOU, сайти компаній, програми стажування</li>
+<li>резюме на одну сторінку під конкретну вакансію</li>
+<li>посилання на GitHub і живий проєкт угорі</li>
+<li>напишіть тим, хто вже працює в галузі: рекомендація допомагає</li>
+<li><b>плюс:</b> команда, наставник, перевірка коду</li></ul></div>
+<div class="card top y2"><h2>Фриланс: Upwork та інші</h2><ul>
+<li>починати з невеликих чітких задач: чистка даних, скрипт, дашборд, простий бот</li>
+<li>до старту письмово: що робимо, що <b>не</b> входить, скільки правок</li>
+<li><b>мінус:</b> клієнтів, строки й помилки ведете самостійно</li>
+<li>підозрілі ознаки: оплата поза платформою, велике безкоштовне «тестове», прохання дати доступ до акаунта</li></ul></div></div>
+<div class="note"><b>Як захистити оплату.</b> «Одноразовий запуск» програми в Python легко обійти. Надійніше: почати, коли етап (<b>milestone</b>) у статусі <b>Funded</b>, тобто гроші зарезервовано; до оплати показати відео або демо за посиланням; здати через <b>Submit work</b>. Приховане блокування в код не вбудовуємо.</div>
+<div class="n">20</div></section>
+
+<section class="s sec">
+<div class="num">04</div><h1>Права на код</h1><p>за матеріалами лекції «Чий це код?» адвоката Сергія Гавенка, 9 грудня 2026.<br>Загальна інформація за законодавством України, а не юридична консультація</p>
+<div class="n">21</div></section>
+
+<section class="s ">
+<div class="k">Права</div>
+<h1>Кому належить код</h1>
+<table class="tight"><tr><th>Ситуація</th><th>За загальним правилом</th><th>Що перевірити</th></tr>
+<tr><td><b>Навчальний або власний проєкт</b></td><td>вам, з моменту написання</td><td>умови навчальної програми, гранту чи компанії-партнера</td></tr>
+<tr><td><b>Написано на роботі</b></td><td>майнові права має роботодавець: це службовий твір</td><td>трудовий договір, розділ про інтелектуальну власність</td></tr>
+<tr><td><b>На замовлення, фриланс</b></td><td>майнові права переходять до замовника, якщо договір не каже інакше</td><td>пункт про права, момент їх переходу; умови платформи</td></tr>
+<tr><td><b>Ідея чи алгоритм</b></td><td>нікому: охороняється конкретний код, а не ідея</td><td>кому і що розповідаєте, чи є NDA</td></tr></table>
+<div class="cols"><div class="note blue"><b>Майнові права</b> — право використовувати, продавати й змінювати код. Авторкою ви лишаєтеся завжди, а от власник прав може бути інший.</div>
+<div class="note"><b>Реєстрація не обов’язкова.</b> Права виникають автоматично, а свідоцтво УКРНОІВІ (відомство з інтелектуальної власності) — це доказ у спорі. Історія комітів теж допомагає.</div></div>
+<div class="n">22</div></section>
+
+<section class="s ">
+<div class="k">Права</div>
+<h1>Договір, NDA і портфоліо</h1>
+<div class="cols">
+<div class="card top"><h2>Договір: права — прямим текстом</h2><p>«Передає результат» — розмито: це права чи лише архів із файлами? Пишіть прямо: які права, на що, з якого моменту.</p><p><b>Вигідно вам:</b> права переходять після повної оплати.</p></div>
+<div class="card top y2"><h2>NDA — договір про нерозголошення</h2><p>Ви обіцяєте не розкривати чужу конфіденційну інформацію. Зазвичай діє ще кілька років після завершення роботи. Перед підписом дивіться: що саме є таємницею, строк, штраф.</p></div>
+<div class="card top gr2"><h2>Чи можна показати роботу в портфоліо</h2><p>Код із роботи чи від клієнта — лише з дозволу. Без нього розповідайте лише про задачу й підхід. Дозвіл краще внести в договір одразу.</p></div>
+<div class="card top or"><h2>Передача прав і ліцензія</h2><p><b>Передача</b> — як продаж квартири: права переходять повністю. <b>Ліцензія</b> — як оренда: дозвіл користуватися на умовах, права лишаються в автора.</p></div></div>
+<div class="note"><b>Чужі бібліотеки, шрифти, фото й датасети</b> теж мають ліцензії. Деякі відкриті ліцензії (наприклад, GPL) вимагають відкрити й ваш код, якщо ви поширюєте програму.</div>
+<div class="n">23</div></section>
+
+<section class="s ">
+<div class="k">Права</div>
+<h1>Код, написаний з AI</h1>
+<table class="tight"><tr><th>Як створено</th><th>Що з правами в Україні</th></tr>
+<tr><td>AI згенерував, ви скопіювали</td><td>не твір: автором може бути лише людина. Діє окреме право <b>sui generis</b> («особливого роду») на 25 років, а кому воно належить, залежить і від умов сервісу</td></tr>
+<tr><td>AI дав чернетку, ви переробили</td><td>охороняється ваша творча частина: вибір, структура, переписаний код</td></tr>
+<tr><td>Ви пишете, AI підказує рядки</td><td>звичайний ваш код</td></tr></table>
+<div class="cols">
+<div class="card top or"><h2>Ризики</h2><ul><li>у відповіді може бути фрагмент чужого коду з чужою ліцензією</li><li>код клієнта в публічному чаті — можливе порушення NDA</li><li>схожий результат може отримати хтось інший</li></ul></div>
+<div class="card top gr2"><h2>Що робити</h2><ul><li>доопрацьовувати й зберігати історію змін</li><li>не вставляти секрети й персональні дані</li><li>домовитися з клієнтом про AI на старті: «Виконавець може використовувати інструменти ШІ, перевіряє результат…»</li></ul></div></div>
+<div class="n">24</div></section>
+
+<section class="s ">
+<div class="k">Права</div>
+<h1>Як оформити дохід від фрилансу</h1>
+<table class="tight"><tr><th>Україна, 2026</th><th>Коли підходить</th><th>Податки</th></tr>
+<tr><td><b>Без реєстрації</b></td><td>разовий дохід; за систематичної роботи є ризик штрафів</td><td>декларація, 18% ПДФО + 5% військового збору</td></tr>
+<tr><td><b>ФОП 3 групи</b></td><td>постійні замовлення; найчастіший варіант в IT</td><td>5% єдиного податку + 1% військового збору + ЄСВ від 1 902 грн на місяць</td></tr>
+<tr><td><b>Гіг-контракт</b></td><td>замовник — резидент Дія City</td><td>5% ПДФО + 5% військового збору, сплачує компанія</td></tr></table>
+<p class="muted">ФОП — фізична особа-підприємець. ПДФО — податок на доходи фізичних осіб. ЄСВ — єдиний соціальний внесок. Дія City — спеціальний правовий режим для IT-компаній. Ставки змінюються: перевірте їх перед реєстрацією.</p>
+<div class="note red"><b>Якщо живете за кордоном:</b> правила можуть бути іншими. Країна проживання може вважати вас своєю податковою резиденткою, а дохід може впливати на соціальні виплати. Уточніть у місцевого консультанта <b>до</b> першого замовлення.</div>
+<div class="n">25</div></section>
+
+<section class="s ">
+<div class="k">Права</div>
+<h1>П’ять правил на щодень</h1>
+<ol class="agenda">
+<li>Код ваш з моменту написання. <span>Якщо це не робота за наймом і не замовлення.</span></li>
+<li>Ідею не захистити. <span>Захищайте код, назву і швидкість виконання.</span></li>
+<li>Права — лише письмово. <span>Що передаєте, коли і за яку оплату.</span></li>
+<li>Перевіряйте ліцензії всього чужого. <span>Бібліотеки, дані, шрифти, фото.</span></li>
+<li>Договір, NDA і податки — до старту. <span>Не після конфлікту.</span></li></ol>
+<p class="muted">За лекцією Сергія Гавенка «Чий це код?». Для конкретного договору чи спору потрібна індивідуальна консультація юриста.</p>
+<div class="n">26</div></section>
+
+<section class="s ">
+<div class="k">Підсумок</div>
+<h1>З чого почати вже зараз</h1>
+<div class="cols4">
+<div class="card top"><h2>Завершити</h2><p>Довести фінальний проєкт до стану, коли його запустить інша людина за README.</p></div>
+<div class="card top y2"><h2>Опублікувати</h2><p>Викласти на GitHub, додати скриншот і посилання на живу версію.</p></div>
+<div class="card top gr2"><h2>Обрати</h2><p>Один напрямок. Прочитати вакансії та виписати вимоги, що повторюються.</p></div>
+<div class="card top or"><h2>Продовжити</h2><p>Додати в той самий проєкт одну нову технологію з обраного напрямку.</p></div></div>
+<div class="note blue"><b>Ви вже вмієте головне:</b> узяти незнайому задачу, розбити її на частини, прочитати помилку і знайти рішення. Технології змінюватимуться, а ця навичка залишиться.</div>
+<div class="note"><b>Тримайтеся разом.</b> Показуйте одна одній код, діліться вакансіями, готуйтеся до співбесід у парах.</div>
+<div class="n">27</div></section>
+
+<section class="s title">
+<div class="bar"></div><h1>Дякую за курс!</h1><p>Запитання, плани, ідеї проєктів</p></section>
+
+<div class="hud" id="hud"></div>
+<script>
+(() => {
+  const S = [...document.querySelectorAll('section.s')];
+  const hud = document.getElementById('hud');
+  let i = 0;
+  function fit() {
+    const k = Math.min(innerWidth / 960, innerHeight / 540);
+    S.forEach(s => s.style.transform = `translate(-50%, -50%) scale(${k})`);
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(S.length - 1, n));
+    S.forEach((s, j) => s.classList.toggle('active', j === i));
+    hud.textContent = `${i + 1} / ${S.length}`;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  addEventListener('keydown', e => {
+    const next = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'];
+    const prev = ['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'];
+    if (next.includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (prev.includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(S.length - 1);
+    else if (e.key === 'f' || e.key === 'F') {
+      document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    }
+  });
+  addEventListener('click', e => show(e.clientX > innerWidth / 2 ? i + 1 : i - 1));
+  addEventListener('resize', fit);
+  fit();
+  show((parseInt(location.hash.slice(1)) || 1) - 1);
+})();
+</script>
+</body></html>
